@@ -245,9 +245,9 @@ function ProductDetail() {
       warranty: "1 Year Warranty",
       delivery: "Free Delivery",
       stock: "In Stock",
-      seller: "ShopHub Official Store",
+      seller: "Hassan Tech Store Official Store",
 
-      description: `Buy the ${name} from ShopHub at an attractive price. This product is designed with quality materials and modern technology. It offers excellent performance, reliable build quality and a premium user experience. Perfect for personal use, work, entertainment and everyday activities.`,
+      description: `Buy the ${name} from Hassan Tech Store at an attractive price. This product is designed with quality materials and modern technology. It offers excellent performance, reliable build quality and a premium user experience. Perfect for personal use, work, entertainment and everyday activities.`,
 
       specifications: [
         "Premium Build Quality",
@@ -257,7 +257,7 @@ function ProductDetail() {
         "Energy Efficient",
         "Long Lasting",
         "Reliable Performance",
-        "ShopHub Verified Product",
+        "Hassan Tech Store Verified Product",
       ],
 
       imageURL: mainImage,
@@ -541,7 +541,7 @@ function ProductDetail() {
               </p>
 
               <p className="mt-1 text-sm text-gray-500">
-                Trusted ShopHub Seller
+                Trusted Hassan Tech Store Seller
               </p>
             </div>
 

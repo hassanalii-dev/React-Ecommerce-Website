@@ -43,8 +43,7 @@ function Footer() {
           {/* DESCRIPTION */}
 
           <p className="mx-auto mt-4 max-w-sm text-sm leading-6 text-gray-400 sm:mx-0 sm:leading-7">
-            Your online shopping destination for modern products,
-            great prices and easy shopping.
+            Your trusted destination for the latest technology, premium products, great prices and easy shopping.
           </p>
 
         </div>
@@ -89,8 +88,9 @@ function Footer() {
           </h3>
 
           <p className="mx-auto mt-4 max-w-sm text-sm leading-6 text-gray-400 sm:mx-0 sm:leading-7">
-            We are here to make your online shopping experience
-            simple and convenient.
+          We're here to help you shop with confidence. From product questions to order support, Hassan Tech Store is always ready to assist.
+
+
           </p>
 
         </div>

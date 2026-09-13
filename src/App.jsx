@@ -174,8 +174,7 @@ function App() {
             </h1>
 
             <p className="mx-auto mt-5 max-w-xl text-sm leading-6 text-orange-50 sm:leading-7 sm:text-base md:mx-0">
-              Discover the latest tech accessories,
-              home appliances and much more at amazing prices.
+              Discover the latest technology, premium electronics, gaming products and much more at amazing prices.
             </p>
 
             <div className="mt-6 flex flex-wrap justify-center gap-3 sm:mt-7 md:justify-start">
