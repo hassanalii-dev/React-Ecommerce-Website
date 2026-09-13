@@ -17,7 +17,7 @@ function ContactUs() {
   }
 
   return (
-    <main className="min-h-screen bg-gray-100 px-4 py-12">
+    <main className="min-h-screen bg-gray-100 px-3 py-8 sm:px-4 sm:py-12">
       <div
         className={`mx-auto max-w-6xl transition-all duration-700 ease-out ${
           visible
@@ -25,12 +25,12 @@ function ContactUs() {
             : "translate-y-6 opacity-0"
         }`}
       >
-        <div className="mb-8 text-center">
-          <p className="text-sm font-bold tracking-[0.25em] text-orange-500">
+        <div className="mb-7 text-center sm:mb-8">
+          <p className="text-xs font-bold tracking-[0.2em] text-orange-500 sm:text-sm sm:tracking-[0.25em]">
             Hassan Tech Store
           </p>
 
-          <h1 className="mt-3 text-3xl font-black text-gray-800 md:text-4xl">
+          <h1 className="mt-3 text-2xl font-black text-gray-800 sm:text-3xl md:text-4xl">
             Contact Us
           </h1>
 
@@ -41,17 +41,17 @@ function ContactUs() {
         </div>
 
         <div className="grid overflow-hidden rounded-2xl bg-white shadow-xl md:grid-cols-5">
-          <div className="relative overflow-hidden bg-orange-500 p-8 text-white transition-all duration-500 md:col-span-2 md:p-10">
+          <div className="relative overflow-hidden bg-orange-500 p-6 text-white transition-all duration-500 sm:p-8 md:col-span-2 md:p-10">
             <div className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-white/10 transition-transform duration-700 hover:scale-125" />
 
             <div className="absolute -bottom-20 -left-16 h-48 w-48 rounded-full bg-white/10 transition-transform duration-700 hover:scale-125" />
 
             <div className="relative z-10">
-              <p className="text-sm font-bold tracking-widest text-orange-100">
+              <p className="text-xs font-bold tracking-widest text-orange-100 sm:text-sm">
                 Hassan Tech Store
               </p>
 
-              <h2 className="mt-4 text-3xl font-black leading-tight">
+              <h2 className="mt-4 text-2xl font-black leading-tight sm:text-3xl">
                 We are here to help.
               </h2>
 
@@ -60,13 +60,13 @@ function ContactUs() {
                 order support and other queries.
               </p>
 
-              <div className="mt-10 space-y-6">
-                <div className="transition-transform duration-300 hover:translate-x-1">
+              <div className="mt-8 space-y-5 sm:mt-10 sm:space-y-6">
+                <div className="break-words transition-transform duration-300 hover:translate-x-1">
                   <p className="text-xs font-semibold uppercase tracking-wider text-orange-100">
                     Email
                   </p>
 
-                  <p className="mt-1 text-sm font-semibold">
+                  <p className="mt-1 break-all text-sm font-semibold">
                     support@hassantechstore.com
                   </p>
                 </div>
@@ -94,13 +94,13 @@ function ContactUs() {
             </div>
           </div>
 
-          <div className="p-6 md:col-span-3 md:p-10">
-            <div className="mb-7">
-              <h2 className="text-2xl font-black text-gray-800">
+          <div className="p-5 sm:p-6 md:col-span-3 md:p-10">
+            <div className="mb-6 sm:mb-7">
+              <h2 className="text-xl font-black text-gray-800 sm:text-2xl">
                 Send Us A Message
               </h2>
 
-              <p className="mt-2 text-sm text-gray-500">
+              <p className="mt-2 text-sm leading-6 text-gray-500">
                 Fill in the details below to contact Hassan Tech Store.
               </p>
             </div>

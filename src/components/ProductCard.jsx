@@ -25,7 +25,7 @@ function ProductCard({ product, index = 0 }) {
           : "translate-y-4 scale-[0.98] opacity-0"
       }`}
     >
-      <div className="flex h-48 items-center justify-center overflow-hidden bg-gray-50 p-4">
+      <div className="flex h-40 items-center justify-center overflow-hidden bg-gray-50 p-3 sm:h-48 sm:p-4">
         <img
           src={product.imageURL}
           alt={product.name}
@@ -33,13 +33,13 @@ function ProductCard({ product, index = 0 }) {
         />
       </div>
 
-      <div className="p-3">
+      <div className="p-3 sm:p-4">
         <h2 className="line-clamp-2 min-h-10 text-sm text-gray-700 transition-colors duration-300 group-hover:text-gray-900">
           {product.name}
         </h2>
 
         <div className="mt-3">
-          <p className="text-lg font-bold text-orange-500 transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-orange-600">
+          <p className="text-base font-bold text-orange-500 transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-orange-600 sm:text-lg">
             Rs. {product.price.toLocaleString()}
           </p>
         </div>

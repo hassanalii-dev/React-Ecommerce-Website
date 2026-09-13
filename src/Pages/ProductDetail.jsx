@@ -110,51 +110,51 @@ function ProductDetail() {
   ];
 
   const prices = [
-    329999, // Samsung Galaxy S25 Ultra
-    499999, // iPhone 17 Pro Max
-    299999, // Google Pixel 10 Pro
-    229999, // OnePlus 13
-    299999, // Xiaomi 15 Ultra
-    249999, // Oppo Find X8 Pro
-    219999, // Vivo X200 Pro
-    169999, // Realme GT 7 Pro
-    249999, // Gaming Laptop
-    189999, // HP EliteBook Laptop
-    169999, // Dell Inspiron Laptop
-    199999, // Lenovo ThinkPad Laptop
-    399999, // ASUS ROG Gaming Laptop
-    279999, // Acer Nitro Gaming Laptop
-    399999, // MacBook Air M4
-    549999, // MacBook Pro M4
-    239999, // RTX 5070 Graphics Card
-    449999, // RTX 5080 Graphics Card
-    229999, // AMD Radeon RX 9070
-    399999, // Gaming PC
-    8999, // Mechanical Gaming Keyboard
-    4999, // RGB Gaming Mouse
-    12999, // Wireless Gaming Headset
-    9999, // Gaming Controller
-    129999, // 4K Smart LED TV
-    109999, // Samsung Smart TV
-    249999, // LG OLED TV
-    199999, // Sony Bravia TV
-    14999, // Bluetooth Speaker
-    49999, // Home Theater System
-    9999, // Wireless Headphones
-    7999, // Premium Wireless Earbuds
-    12999, // Smart Watch
-    6999, // Fitness Smart Band
-    89999, // Digital Camera
-    149999, // DSLR Camera
-    199999, // Mirrorless Camera
-    6999, // Power Bank 20000mAh
-    3999, // Fast Charger
-    1999, // USB Type-C Cable
-    4999, // Wireless Charger
-    59999, // Tablet
-    44999, // Android Tablet
-    199999, // iPad Air
-    349999, // iPad Pro
+    329999,
+    499999,
+    299999,
+    229999,
+    299999,
+    249999,
+    219999,
+    169999,
+    249999,
+    189999,
+    169999,
+    199999,
+    399999,
+    279999,
+    399999,
+    549999,
+    239999,
+    449999,
+    229999,
+    399999,
+    8999,
+    4999,
+    12999,
+    9999,
+    129999,
+    109999,
+    249999,
+    199999,
+    14999,
+    49999,
+    9999,
+    7999,
+    12999,
+    6999,
+    89999,
+    149999,
+    199999,
+    6999,
+    3999,
+    1999,
+    4999,
+    59999,
+    44999,
+    199999,
+    349999,
   ];
 
   const products = productNames.map((name, index) => {
@@ -286,19 +286,19 @@ function ProductDetail() {
 
   if (!product) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-gray-100 px-4">
-        <div className="rounded-xl bg-white p-10 text-center shadow-lg transition-all duration-500 hover:shadow-xl">
-          <h1 className="text-3xl font-black text-gray-800">
+      <main className="flex min-h-screen items-center justify-center bg-gray-100 px-3 sm:px-4">
+        <div className="w-full max-w-md rounded-xl bg-white p-6 text-center shadow-lg transition-all duration-500 hover:shadow-xl sm:p-10">
+          <h1 className="text-2xl font-black text-gray-800 sm:text-3xl">
             Product Not Found
           </h1>
 
-          <p className="mt-3 text-gray-500">
+          <p className="mt-3 text-sm leading-6 text-gray-500">
             The product you are looking for does not exist.
           </p>
 
           <NavLink
             to="/products"
-            className="mt-6 inline-block rounded bg-orange-500 px-6 py-3 font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-orange-600 hover:shadow-md"
+            className="mt-6 inline-block rounded bg-orange-500 px-5 py-3 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-orange-600 hover:shadow-md sm:px-6"
           >
             Back to Products
           </NavLink>
@@ -309,20 +309,20 @@ function ProductDetail() {
 
   return (
     <main className="min-h-screen bg-gray-100">
-      <section className="mx-auto max-w-7xl px-4 py-8">
+      <section className="mx-auto max-w-7xl px-3 py-6 sm:px-4 sm:py-8">
         <div
-          className={`grid gap-6 transition-all duration-700 ease-out lg:grid-cols-2 ${
+          className={`grid gap-5 transition-all duration-700 ease-out sm:gap-6 lg:grid-cols-2 ${
             visible
               ? "translate-y-0 opacity-100"
               : "translate-y-6 opacity-0"
           }`}
         >
-          <div className="rounded-xl bg-white p-5 shadow-sm transition-all duration-500 hover:shadow-md">
-            <div className="flex h-[430px] items-center justify-center overflow-hidden rounded-lg bg-gray-50">
+          <div className="rounded-xl bg-white p-3 shadow-sm transition-all duration-500 hover:shadow-md sm:p-5">
+            <div className="flex h-[300px] items-center justify-center overflow-hidden rounded-lg bg-gray-50 sm:h-[380px] md:h-[430px]">
               <img
                 src={selectedImage}
                 alt={product.name}
-                className="h-full w-full object-contain p-8 transition-all duration-500 ease-out hover:scale-105"
+                className="h-full w-full object-contain p-5 transition-all duration-500 ease-out hover:scale-105 sm:p-8"
               />
             </div>
 
@@ -331,7 +331,7 @@ function ProductDetail() {
                 <button
                   key={index}
                   onClick={() => setSelectedImage(image)}
-                  className={`flex h-28 items-center justify-center overflow-hidden rounded-lg border-2 bg-gray-50 transition-all duration-300 hover:-translate-y-0.5 ${
+                  className={`flex h-24 items-center justify-center overflow-hidden rounded-lg border-2 bg-gray-50 transition-all duration-300 hover:-translate-y-0.5 sm:h-28 ${
                     selectedImage === image
                       ? "border-orange-500 shadow-sm"
                       : "border-gray-200 hover:border-orange-300"
@@ -348,18 +348,18 @@ function ProductDetail() {
           </div>
 
           <div
-            className="rounded-xl bg-white p-6 shadow-sm transition-all duration-500 hover:shadow-md"
+            className="rounded-xl bg-white p-4 shadow-sm transition-all duration-500 hover:shadow-md sm:p-6"
             style={{ transitionDelay: "100ms" }}
           >
             <p className="text-sm font-semibold text-orange-500">
               {product.category}
             </p>
 
-            <h1 className="mt-2 text-2xl font-black leading-tight text-gray-800 md:text-3xl">
+            <h1 className="mt-2 text-xl font-black leading-tight text-gray-800 sm:text-2xl md:text-3xl">
               {product.name}
             </h1>
 
-            <div className="mt-4 flex flex-wrap items-center gap-4">
+            <div className="mt-4 flex flex-wrap items-center gap-3 sm:gap-4">
               <span className="text-yellow-500">
                 ★ {product.rating}
               </span>
@@ -373,59 +373,59 @@ function ProductDetail() {
               </span>
             </div>
 
-            <div className="mt-6 rounded-lg bg-orange-50 p-5 transition-all duration-300 hover:bg-orange-100">
-              <span className="text-3xl font-black text-orange-500">
+            <div className="mt-5 rounded-lg bg-orange-50 p-4 transition-all duration-300 hover:bg-orange-100 sm:mt-6 sm:p-5">
+              <span className="text-2xl font-black text-orange-500 sm:text-3xl">
                 Rs. {product.price.toLocaleString()}
               </span>
             </div>
 
             <div className="mt-6 space-y-3 border-y border-gray-100 py-5">
-              <div className="flex justify-between gap-4">
+              <div className="flex items-start justify-between gap-4">
                 <span className="text-sm text-gray-500">
                   Brand
                 </span>
 
-                <span className="text-sm font-semibold text-gray-800">
+                <span className="text-right text-sm font-semibold text-gray-800">
                   {product.brand}
                 </span>
               </div>
 
-              <div className="flex justify-between gap-4">
+              <div className="flex items-start justify-between gap-4">
                 <span className="text-sm text-gray-500">
                   Color
                 </span>
 
-                <span className="text-sm font-semibold text-gray-800">
+                <span className="text-right text-sm font-semibold text-gray-800">
                   {product.color}
                 </span>
               </div>
 
-              <div className="flex justify-between gap-4">
+              <div className="flex items-start justify-between gap-4">
                 <span className="text-sm text-gray-500">
                   Storage
                 </span>
 
-                <span className="text-sm font-semibold text-gray-800">
+                <span className="text-right text-sm font-semibold text-gray-800">
                   {product.storage}
                 </span>
               </div>
 
-              <div className="flex justify-between gap-4">
+              <div className="flex items-start justify-between gap-4">
                 <span className="text-sm text-gray-500">
                   Warranty
                 </span>
 
-                <span className="text-sm font-semibold text-gray-800">
+                <span className="text-right text-sm font-semibold text-gray-800">
                   {product.warranty}
                 </span>
               </div>
 
-              <div className="flex justify-between gap-4">
+              <div className="flex items-start justify-between gap-4">
                 <span className="text-sm text-gray-500">
                   Delivery
                 </span>
 
-                <span className="text-sm font-semibold text-green-600">
+                <span className="text-right text-sm font-semibold text-green-600">
                   {product.delivery}
                 </span>
               </div>
@@ -474,35 +474,35 @@ function ProductDetail() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 pb-8">
+      <section className="mx-auto max-w-7xl px-3 pb-6 sm:px-4 sm:pb-8">
         <div
-          className={`rounded-xl bg-white p-6 shadow-sm transition-all duration-700 ease-out hover:shadow-md ${
+          className={`rounded-xl bg-white p-4 shadow-sm transition-all duration-700 ease-out hover:shadow-md sm:p-6 ${
             visible
               ? "translate-y-0 opacity-100"
               : "translate-y-5 opacity-0"
           }`}
           style={{ transitionDelay: "150ms" }}
         >
-          <h2 className="text-xl font-black text-gray-800">
+          <h2 className="text-lg font-black text-gray-800 sm:text-xl">
             Product Description
           </h2>
 
-          <p className="mt-4 leading-7 text-gray-600">
+          <p className="mt-4 text-sm leading-6 text-gray-600 sm:leading-7">
             {product.description}
           </p>
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 pb-8">
+      <section className="mx-auto max-w-7xl px-3 pb-6 sm:px-4 sm:pb-8">
         <div
-          className={`rounded-xl bg-white p-6 shadow-sm transition-all duration-700 ease-out hover:shadow-md ${
+          className={`rounded-xl bg-white p-4 shadow-sm transition-all duration-700 ease-out hover:shadow-md sm:p-6 ${
             visible
               ? "translate-y-0 opacity-100"
               : "translate-y-5 opacity-0"
           }`}
           style={{ transitionDelay: "250ms" }}
         >
-          <h2 className="text-xl font-black text-gray-800">
+          <h2 className="text-lg font-black text-gray-800 sm:text-xl">
             Specifications
           </h2>
 
@@ -521,20 +521,20 @@ function ProductDetail() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 pb-10">
+      <section className="mx-auto max-w-7xl px-3 pb-8 sm:px-4 sm:pb-10">
         <div
-          className={`rounded-xl bg-white p-6 shadow-sm transition-all duration-700 ease-out hover:shadow-md ${
+          className={`rounded-xl bg-white p-4 shadow-sm transition-all duration-700 ease-out hover:shadow-md sm:p-6 ${
             visible
               ? "translate-y-0 opacity-100"
               : "translate-y-5 opacity-0"
           }`}
           style={{ transitionDelay: "350ms" }}
         >
-          <h2 className="text-xl font-black text-gray-800">
+          <h2 className="text-lg font-black text-gray-800 sm:text-xl">
             Seller Information
           </h2>
 
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
+          <div className="mt-4 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
             <div>
               <p className="font-bold text-gray-800">
                 {product.seller}

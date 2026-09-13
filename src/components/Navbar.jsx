@@ -85,7 +85,7 @@ function Navbar() {
   };
 
   const linkClass = ({ isActive }) =>
-    `rounded-lg px-4 py-2 text-sm font-semibold transition-all duration-300 ${
+    `rounded-lg px-3 py-2 text-sm font-semibold transition-all duration-300 sm:px-4 ${
       isActive
         ? "bg-orange-700 text-white shadow-sm"
         : "text-white hover:bg-orange-600 hover:-translate-y-0.5"
@@ -93,49 +93,46 @@ function Navbar() {
 
   return (
     <nav className="sticky top-0 z-50 bg-orange-500 shadow-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-3 py-3 sm:px-4 sm:py-4">
 
         {/* PREMIUM BRAND */}
 
         <NavLink
           to="/home"
           onClick={() => setMenuOpen(false)}
-          className="group shrink-0 transition-all duration-300 hover:scale-[1.02]"
+          className="group min-w-0 shrink-0 transition-all duration-300 hover:scale-[1.02]"
         >
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2 sm:gap-2.5">
 
-           {/* Brand Icon */}
+            {/* Brand Icon */}
 
-<div className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl border border-white/20 bg-orange-600 shadow-lg backdrop-blur-sm transition-all duration-300 group-hover: group-hover:bg-orange-700 group-hover:shadow-xl">
-  <div className="absolute -right-2 -top-2 h-6 w-6 rounded-full bg-yellow-200/20 blur-md" />
+            <div className="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/20 bg-orange-600 shadow-lg backdrop-blur-sm transition-all duration-300 group-hover:bg-orange-700 group-hover:shadow-xl sm:h-10 sm:w-10">
+              <div className="absolute -right-2 -top-2 h-6 w-6 rounded-full bg-yellow-200/20 blur-md" />
 
-  <img
-    src="/image copy 47.png"
-    alt="Hassan Tech Store"
-  />
-</div>
+              <img
+                src="/image copy 47.png"
+                alt="Hassan Tech Store"              />
+            </div>
 
             {/* Brand Text */}
 
-            <div className="leading-none">
-
-              <div className="text-xl font-black tracking-tight sm:text-2xl">
+            <div className="min-w-0 leading-none">
+              <div className="whitespace-nowrap text-base font-black tracking-tight sm:text-xl md:text-2xl">
                 <span className="text-yellow-200 transition-colors duration-300 group-hover:text-yellow-100">
                   Hassan
                 </span>
 
-                <span className="ml-1.5 text-white">
+                <span className="ml-1 text-white sm:ml-1.5">
                   Tech Store
                 </span>
               </div>
-
             </div>
           </div>
         </NavLink>
 
         {/* DESKTOP SEARCH */}
 
-        <div className="hidden flex-1 px-8 md:block">
+        <div className="hidden min-w-0 flex-1 px-4 md:block lg:px-8">
           <div className="flex overflow-hidden rounded-full bg-white shadow-sm transition-all duration-300 focus-within:shadow-lg">
 
             <input
@@ -144,13 +141,13 @@ function Navbar() {
               onChange={(e) => setSearch(e.target.value)}
               onKeyDown={handleKeyDown}
               placeholder="Search in Hassan Tech Store..."
-              className="w-full px-5 py-3 text-sm text-gray-700 outline-none"
+              className="w-full min-w-0 px-5 py-3 text-sm text-gray-700 outline-none"
             />
 
             <button
               type="button"
               onClick={handleSearch}
-              className="bg-yellow-100 px-6 text-sm font-semibold text-orange-600 transition-all duration-300 hover:bg-yellow-200"
+              className="shrink-0 bg-yellow-100 px-5 text-sm font-semibold text-orange-600 transition-all duration-300 hover:bg-yellow-200 lg:px-6"
             >
               Search
             </button>
@@ -162,7 +159,7 @@ function Navbar() {
 
         <NavLink
           to="/cart"
-          className="hidden rounded-full bg-white px-7 py-3 text-sm font-bold text-orange-600 shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:bg-orange-50 hover:shadow-xl md:block"
+          className="hidden shrink-0 rounded-full bg-white px-5 py-3 text-sm font-bold text-orange-600 shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:bg-orange-50 hover:shadow-xl lg:px-7 md:block"
         >
           Cart
         </NavLink>
@@ -174,7 +171,7 @@ function Navbar() {
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Toggle menu"
           aria-expanded={menuOpen}
-          className="relative flex h-10 w-10 items-center justify-center rounded-md bg-orange-600 text-white transition-all duration-300 hover:bg-orange-700 md:hidden"
+          className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-orange-600 text-white transition-all duration-300 hover:bg-orange-700 sm:h-10 sm:w-10 md:hidden"
         >
           <div className="relative h-6 w-6">
 
@@ -210,7 +207,7 @@ function Navbar() {
         }`}
       >
         <div
-          className={`px-4 pb-5 pt-3 transition-all duration-500 ${
+          className={`px-3 pb-5 pt-3 transition-all duration-500 sm:px-4 ${
             menuOpen
               ? "translate-y-0 opacity-100"
               : "-translate-y-3 opacity-0"
@@ -219,7 +216,7 @@ function Navbar() {
 
           {/* MOBILE SEARCH */}
 
-          <div className="mb-4 flex overflow-hidden rounded-full bg-white shadow-sm">
+          <div className="mb-4 flex min-w-0 overflow-hidden rounded-full bg-white shadow-sm">
 
             <input
               type="text"
@@ -227,13 +224,13 @@ function Navbar() {
               onChange={(e) => setSearch(e.target.value)}
               onKeyDown={handleKeyDown}
               placeholder="Search in Hassan Tech Store..."
-              className="min-w-0 flex-1 px-4 py-3 text-sm text-gray-700 outline-none"
+              className="min-w-0 flex-1 px-3 py-3 text-sm text-gray-700 outline-none sm:px-4"
             />
 
             <button
               type="button"
               onClick={handleSearch}
-              className="shrink-0 bg-yellow-100 px-4 text-sm font-semibold text-orange-600 transition-all duration-300 hover:bg-yellow-200"
+              className="shrink-0 bg-yellow-100 px-3 text-xs font-semibold text-orange-600 transition-all duration-300 hover:bg-yellow-200 sm:px-4 sm:text-sm"
             >
               Search
             </button>
@@ -277,7 +274,7 @@ function Navbar() {
       {/* DESKTOP NAVIGATION */}
 
       <div className="hidden border-t border-orange-400 md:block">
-        <div className="mx-auto flex max-w-7xl gap-2 px-4 py-2">
+        <div className="mx-auto flex max-w-7xl gap-1 px-3 py-2 sm:gap-2 sm:px-4">
 
           <NavLink
             to="/home"

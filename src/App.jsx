@@ -146,49 +146,49 @@ function App() {
   };
 
   return (
-    <main className="min-h-screen overflow-hidden bg-gray-100">
+    <main className="min-h-screen overflow-x-hidden bg-gray-100">
       {/* HERO */}
 
       <section className="relative overflow-hidden bg-gradient-to-r from-orange-500 via-orange-500 to-orange-400">
-        <div className="absolute -right-20 -top-20 h-80 w-80 rounded-full bg-white/10 blur-3xl" />
+        <div className="absolute -right-20 -top-20 h-60 w-60 rounded-full bg-white/10 blur-3xl sm:h-80 sm:w-80" />
 
-        <div className="absolute -bottom-32 left-1/3 h-72 w-72 rounded-full bg-yellow-300/10 blur-3xl" />
+        <div className="absolute -bottom-32 left-1/3 h-60 w-60 rounded-full bg-yellow-300/10 blur-3xl sm:h-72 sm:w-72" />
 
         <div
-          className={`relative mx-auto flex max-w-7xl flex-col items-center justify-between gap-10 px-4 py-12 transition-all duration-700 ease-out sm:py-14 md:flex-row md:py-20 ${
+          className={`relative mx-auto flex max-w-7xl flex-col items-center justify-between gap-8 px-3 py-10 transition-all duration-700 ease-out sm:gap-10 sm:px-4 sm:py-14 md:flex-row md:py-20 ${
             visible
               ? "translate-y-0 opacity-100"
               : "translate-y-8 opacity-0"
           }`}
         >
-          <div className="max-w-2xl text-center md:text-left">
-            <p className="mb-3 text-sm font-bold uppercase tracking-[0.25em] text-orange-100">
+          <div className="w-full max-w-2xl text-center md:text-left">
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-orange-100 sm:text-sm sm:tracking-[0.25em]">
               Welcome to Hassan Tech Store
             </p>
 
-            <h1 className="text-4xl font-black leading-tight text-white sm:text-5xl md:text-6xl">
+            <h1 className="text-3xl font-black leading-tight text-white sm:text-5xl md:text-6xl">
               Everything You Need,
               <span className="block text-yellow-200">
                 All in One Place
               </span>
             </h1>
 
-            <p className="mt-5 max-w-xl text-sm leading-7 text-orange-50 sm:text-base">
+            <p className="mx-auto mt-5 max-w-xl text-sm leading-6 text-orange-50 sm:leading-7 sm:text-base md:mx-0">
               Discover the latest tech accessories,
               home appliances and much more at amazing prices.
             </p>
 
-            <div className="mt-7 flex flex-wrap justify-center gap-3 md:justify-start">
+            <div className="mt-6 flex flex-wrap justify-center gap-3 sm:mt-7 md:justify-start">
               <NavLink
                 to="/products"
-                className="rounded-full bg-white px-7 py-3 text-sm font-bold text-orange-600 shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-orange-50 hover:shadow-xl active:translate-y-0"
+                className="rounded-full bg-white px-5 py-3 text-xs font-bold text-orange-600 shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-orange-50 hover:shadow-xl active:translate-y-0 sm:px-7 sm:text-sm"
               >
                 Shop Now
               </NavLink>
 
               <NavLink
                 to="/products"
-                className="rounded-full border border-white/70 px-7 py-3 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-white/10 active:translate-y-0"
+                className="rounded-full border border-white/70 px-5 py-3 text-xs font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-white/10 active:translate-y-0 sm:px-7 sm:text-sm"
               >
                 Explore Products
               </NavLink>
@@ -197,12 +197,12 @@ function App() {
 
           {/* HERO CAROUSEL */}
 
-          <div className="w-full max-w-md md:max-w-lg">
+          <div className="w-full max-w-sm md:max-w-lg">
             <div className="relative">
               <div className="absolute -inset-2 rounded-[2rem] bg-white/20 blur-xl" />
 
-              <div className="relative overflow-hidden rounded-[2rem] border border-white/30 bg-white/10 p-2 shadow-2xl backdrop-blur-sm">
-                <div className="relative h-[280px] overflow-hidden rounded-[1.5rem] bg-white sm:h-[330px] md:h-[350px]">
+              <div className="relative overflow-hidden rounded-[1.5rem] border border-white/30 bg-white/10 p-1.5 shadow-2xl backdrop-blur-sm sm:rounded-[2rem] sm:p-2">
+                <div className="relative h-[230px] overflow-hidden rounded-[1.2rem] bg-white sm:h-[330px] sm:rounded-[1.5rem] md:h-[350px]">
                   {heroImages.map((image, index) => {
                     let slidePosition = "translate-x-full";
 
@@ -221,7 +221,8 @@ function App() {
 
                     if (
                       direction === "prev" &&
-                      index === (currentSlide + 1) % heroImages.length
+                      index ===
+                        (currentSlide + 1) % heroImages.length
                     ) {
                       slidePosition = "translate-x-full";
                     }
@@ -231,7 +232,7 @@ function App() {
                         key={index}
                         src={image}
                         alt={`Hassan Tech Store Product ${index + 1}`}
-                        className={`absolute inset-0 h-full w-full object-contain p-1 transition-transform duration-700 ease-in-out ${slidePosition}`}
+                        className={`absolute inset-0 h-full w-full object-contain p-1 transition-transform duration-700 ease-in-out sm:p-2 ${slidePosition}`}
                       />
                     );
                   })}
@@ -242,7 +243,7 @@ function App() {
                     type="button"
                     onClick={previousSlide}
                     aria-label="Previous image"
-                    className="absolute left-2 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/30 text-3xl font-light text-white shadow-lg backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-black/50 active:scale-95 sm:left-1 sm:h-7 sm:w-7"
+                    className="absolute left top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/30 text-2xl font-light text-white shadow-lg backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-black/50 active:scale-95 sm:left-1 sm:h-7 sm:w-7 sm:text-3xl"
                   >
                     <span className="-translate-y-1">‹</span>
                   </button>
@@ -253,14 +254,14 @@ function App() {
                     type="button"
                     onClick={nextSlide}
                     aria-label="Next image"
-                    className="absolute right-2 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/30 text-3xl font-light text-white shadow-lg backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-black/50 active:scale-95 sm:right-1 sm:h-7 sm:w-7"
+                    className="absolute right-2 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/30 text-2xl font-light text-white shadow-lg backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-black/50 active:scale-95 sm:right-1 sm:h-7 sm:w-7 sm:text-3xl"
                   >
                     <span className="-translate-y-1">›</span>
                   </button>
 
                   {/* SLIDER DOTS */}
 
-                  <div className="absolute bottom-0 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1 rounded-full border border-white/20 bg-black/25 px-2 py-1 backdrop-blur-md">
+                  <div className="absolute bottom-2 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1 rounded-full border border-white/20 bg-black/25 px-2 py-1 backdrop-blur-md sm:bottom-0">
                     {heroImages.map((_, index) => (
                       <button
                         key={index}
@@ -272,10 +273,10 @@ function App() {
                           setCurrentSlide(index);
                         }}
                         aria-label={`Go to image ${index + 1}`}
-                        className={`h-2 rounded-full shadow-sm transition-all duration-300 ${
+                        className={`h-1.5 rounded-full shadow-sm transition-all duration-300 sm:h-2 ${
                           index === currentSlide
-                            ? "w-5 bg-orange-500"
-                            : "w-2 bg-white/80 hover:bg-white"
+                            ? "w-4 bg-orange-500 sm:w-5"
+                            : "w-1.5 bg-white/80 hover:bg-white sm:w-2"
                         }`}
                       />
                     ))}
@@ -289,33 +290,33 @@ function App() {
 
       {/* CATEGORIES */}
 
-      <section className="mx-auto max-w-7xl px-4 py-8">
+      <section className="mx-auto max-w-7xl px-3 py-7 sm:px-4 sm:py-8">
         <div
-          className={`mb-5 flex items-end justify-between transition-all duration-700 ${
+          className={`mb-5 flex items-end justify-between gap-3 transition-all duration-700 ${
             visible
               ? "translate-y-0 opacity-100"
               : "translate-y-5 opacity-0"
           }`}
         >
-          <div>
+          <div className="min-w-0">
             <p className="text-xs font-bold uppercase tracking-widest text-orange-500">
               Explore
             </p>
 
-            <h2 className="mt-1 text-2xl font-black text-gray-800">
+            <h2 className="mt-1 text-xl font-black text-gray-800 sm:text-2xl">
               Categories
             </h2>
           </div>
 
           <NavLink
             to="/products"
-            className="text-sm font-bold text-orange-500 transition-all duration-300 hover:translate-x-1 hover:text-orange-600"
+            className="shrink-0 text-xs font-bold text-orange-500 transition-all duration-300 hover:translate-x-1 hover:text-orange-600 sm:text-sm"
           >
             View All
           </NavLink>
         </div>
 
-        <div className="grid grid-cols-3 gap-4 sm:grid-cols-4 md:grid-cols-6">
+        <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-4 sm:gap-4 md:grid-cols-6">
           {categories.map((category, index) => (
             <NavLink
               key={category.name}
@@ -323,13 +324,13 @@ function App() {
               style={{
                 transitionDelay: `${index * 70}ms`,
               }}
-              className={`group rounded-2xl bg-white p-4 text-center shadow-sm transition-all duration-500 hover:-translate-y-1 hover:shadow-lg ${
+              className={`group min-w-0 rounded-xl bg-white p-2.5 text-center shadow-sm transition-all duration-500 hover:-translate-y-1 hover:shadow-lg sm:rounded-2xl sm:p-4 ${
                 visible
                   ? "translate-y-0 opacity-100"
                   : "translate-y-5 opacity-0"
               }`}
             >
-              <div className="mx-auto flex h-20 w-20 items-center justify-center overflow-hidden rounded-full bg-gray-50 sm:h-24 sm:w-24">
+              <div className="mx-auto flex h-16 w-16 items-center justify-center overflow-hidden rounded-lg bg-gray-50 sm:h-24 sm:w-24 sm:rounded-xl">
                 <img
                   src={category.image}
                   alt={category.name}
@@ -337,7 +338,7 @@ function App() {
                 />
               </div>
 
-              <p className="mt-3 text-xs font-bold text-gray-700 sm:text-sm">
+              <p className="mt-2 truncate text-[11px] font-bold text-gray-700 sm:mt-3 sm:text-sm">
                 {category.name}
               </p>
             </NavLink>
@@ -346,46 +347,46 @@ function App() {
 
         {/* TRENDING */}
 
-        <div className="mt-10">
+        <div className="mt-8 sm:mt-10">
           <div
-            className={`mb-5 flex items-center justify-between transition-all duration-700 ${
+            className={`mb-5 flex items-center justify-between gap-3 transition-all duration-700 ${
               visible
                 ? "translate-y-0 opacity-100"
                 : "translate-y-5 opacity-0"
             }`}
           >
-            <div>
+            <div className="min-w-0">
               <p className="text-xs font-bold uppercase tracking-widest text-orange-500">
                 Featured
               </p>
 
-              <h2 className="mt-1 text-2xl font-black text-gray-800">
+              <h2 className="mt-1 text-xl font-black text-gray-800 sm:text-2xl">
                 Trending Now
               </h2>
             </div>
 
             <NavLink
               to="/products"
-              className="text-sm font-bold text-orange-500 transition-all duration-300 hover:translate-x-1 hover:text-orange-600"
+              className="shrink-0 text-xs font-bold text-orange-500 transition-all duration-300 hover:translate-x-1 hover:text-orange-600 sm:text-sm"
             >
               View All
             </NavLink>
           </div>
 
-          <div className="flex gap-4 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="flex gap-3 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-4">
             {trendingProducts.map((product, index) => (
               <div
                 key={product.id}
                 style={{
                   transitionDelay: `${index * 70}ms`,
                 }}
-                className={`group min-w-[230px] overflow-hidden rounded-2xl bg-white shadow-sm transition-all duration-500 hover:-translate-y-1 hover:shadow-xl sm:min-w-[260px] ${
+                className={`group min-w-[200px] overflow-hidden rounded-xl bg-white shadow-sm transition-all duration-500 hover:-translate-y-1 hover:shadow-xl sm:min-w-[260px] sm:rounded-2xl ${
                   visible
                     ? "translate-y-0 opacity-100"
                     : "translate-y-5 opacity-0"
                 }`}
               >
-                <div className="flex h-48 items-center justify-center overflow-hidden bg-gray-50 p-5">
+                <div className="flex h-40 items-center justify-center overflow-hidden bg-gray-50 p-4 sm:h-48 sm:p-5">
                   <img
                     src={product.image}
                     alt={product.name}
@@ -393,12 +394,12 @@ function App() {
                   />
                 </div>
 
-                <div className="p-4">
-                  <h3 className="line-clamp-2 min-h-10 text-sm font-semibold text-gray-700">
+                <div className="p-3 sm:p-4">
+                  <h3 className="line-clamp-2 min-h-10 text-xs font-semibold text-gray-700 sm:text-sm">
                     {product.name}
                   </h3>
 
-                  <p className="mt-3 text-lg font-black text-orange-500">
+                  <p className="mt-2 text-base font-black text-orange-500 sm:mt-3 sm:text-lg">
                     Rs. {product.price}
                   </p>
 
@@ -421,47 +422,47 @@ function App() {
 
       {/* POPULAR */}
 
-      <section className="bg-white py-10">
-        <div className="mx-auto max-w-7xl px-4">
+      <section className="bg-white py-8 sm:py-10">
+        <div className="mx-auto max-w-7xl px-3 sm:px-4">
           <div
-            className={`mb-6 flex items-center justify-between transition-all duration-700 ${
+            className={`mb-5 flex items-center justify-between gap-3 transition-all duration-700 sm:mb-6 ${
               visible
                 ? "translate-y-0 opacity-100"
                 : "translate-y-5 opacity-0"
             }`}
           >
-            <div>
+            <div className="min-w-0">
               <p className="text-xs font-bold uppercase tracking-widest text-orange-500">
                 Featured Collection
               </p>
 
-              <h2 className="mt-1 text-2xl font-black text-gray-800">
+              <h2 className="mt-1 text-xl font-black text-gray-800 sm:text-2xl">
                 Popular Products
               </h2>
             </div>
 
             <NavLink
               to="/products"
-              className="text-sm font-bold text-orange-500 transition-all duration-300 hover:translate-x-1 hover:text-orange-600"
+              className="shrink-0 text-xs font-bold text-orange-500 transition-all duration-300 hover:translate-x-1 hover:text-orange-600 sm:text-sm"
             >
               View All
             </NavLink>
           </div>
 
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
             {popularProducts.map((product, index) => (
               <div
                 key={product.id}
                 style={{
                   transitionDelay: `${index * 80}ms`,
                 }}
-                className={`group overflow-hidden rounded-2xl bg-gray-50 shadow-sm transition-all duration-500 hover:-translate-y-1 hover:shadow-lg ${
+                className={`group min-w-0 overflow-hidden rounded-xl bg-gray-50 shadow-sm transition-all duration-500 hover:-translate-y-1 hover:shadow-lg sm:rounded-2xl ${
                   visible
                     ? "translate-y-0 opacity-100"
                     : "translate-y-5 opacity-0"
                 }`}
               >
-                <div className="flex h-40 items-center justify-center overflow-hidden rounded-t-2xl bg-white p-4">
+                <div className="flex h-32 items-center justify-center overflow-hidden rounded-t-xl bg-white p-3 sm:h-40 sm:rounded-t-2xl sm:p-4">
                   <img
                     src={product.image}
                     alt={product.name}
@@ -469,12 +470,12 @@ function App() {
                   />
                 </div>
 
-                <div className="p-3">
-                  <h3 className="line-clamp-2 min-h-10 text-xs font-semibold text-gray-700">
+                <div className="p-2.5 sm:p-3">
+                  <h3 className="line-clamp-2 min-h-9 text-[11px] font-semibold text-gray-700 sm:min-h-10 sm:text-xs">
                     {product.name}
                   </h3>
 
-                  <p className="mt-3 text-base font-black text-orange-500">
+                  <p className="mt-2 text-sm font-black text-orange-500 sm:mt-3 sm:text-base">
                     Rs. {product.price}
                   </p>
 
@@ -484,7 +485,7 @@ function App() {
 
                   <NavLink
                     to={`/products/${product.id}`}
-                    className="mt-3 block rounded-full bg-orange-500 py-2 text-center text-xs font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-orange-600"
+                    className="mt-3 block rounded-full bg-orange-500 py-2 text-center text-[11px] font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-orange-600 sm:text-xs"
                   >
                     View Details
                   </NavLink>
@@ -497,18 +498,18 @@ function App() {
 
       {/* WHY SHOP WITH US */}
 
-      <section className="mx-auto max-w-7xl px-4 py-10">
-        <div className="mb-6 text-center">
+      <section className="mx-auto max-w-7xl px-3 py-8 sm:px-4 sm:py-10">
+        <div className="mb-5 text-center sm:mb-6">
           <p className="text-xs font-bold uppercase tracking-widest text-orange-500">
             Shop With Confidence
           </p>
 
-          <h2 className="mt-2 text-2xl font-black text-gray-800">
+          <h2 className="mt-2 text-xl font-black text-gray-800 sm:text-2xl">
             Why Choose Hassan Tech Store?
           </h2>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-4">
+        <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 md:grid-cols-4">
           {[
             {
               symbol: "✓",
@@ -536,17 +537,17 @@ function App() {
               style={{
                 transitionDelay: `${index * 90}ms`,
               }}
-              className={`rounded-2xl bg-white p-6 text-center shadow-sm transition-all duration-500 hover:-translate-y-1 hover:shadow-md ${
+              className={`rounded-xl bg-white p-4 text-center shadow-sm transition-all duration-500 hover:-translate-y-1 hover:shadow-md sm:rounded-2xl sm:p-6 ${
                 visible
                   ? "translate-y-0 opacity-100"
                   : "translate-y-5 opacity-0"
               }`}
             >
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-orange-100 text-xl text-orange-500 transition-all duration-300 hover:scale-110">
+              <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-orange-100 text-lg text-orange-500 transition-all duration-300 hover:scale-110 sm:h-12 sm:w-12 sm:text-xl">
                 {item.symbol}
               </div>
 
-              <h3 className="mt-4 font-bold text-gray-800">
+              <h3 className="mt-3 text-sm font-bold text-gray-800 sm:mt-4">
                 {item.title}
               </h3>
 
@@ -560,19 +561,19 @@ function App() {
 
       {/* EXPLORE MORE */}
 
-      <section className="mx-auto max-w-7xl px-4 pb-12">
+      <section className="mx-auto max-w-7xl px-3 pb-8 sm:px-4 sm:pb-12">
         <div
-          className={`rounded-2xl bg-white px-6 py-10 text-center shadow-sm transition-all duration-700 hover:shadow-md ${
+          className={`rounded-xl bg-white px-4 py-8 text-center shadow-sm transition-all duration-700 hover:shadow-md sm:rounded-2xl sm:px-6 sm:py-10 ${
             visible
               ? "translate-y-0 opacity-100"
               : "translate-y-5 opacity-0"
           }`}
         >
-          <p className="text-sm font-bold uppercase tracking-widest text-orange-500">
+          <p className="text-xs font-bold uppercase tracking-widest text-orange-500 sm:text-sm">
             Hassan Tech Store
           </p>
 
-          <h2 className="mt-3 text-3xl font-black text-gray-800">
+          <h2 className="mt-3 text-2xl font-black text-gray-800 sm:text-3xl">
             Discover More Products
           </h2>
 
@@ -583,7 +584,7 @@ function App() {
 
           <NavLink
             to="/products"
-            className="mt-6 inline-block rounded-full bg-orange-500 px-8 py-3 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-orange-600 hover:shadow-lg active:translate-y-0"
+            className="mt-5 inline-block rounded-full bg-orange-500 px-6 py-3 text-xs font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-orange-600 hover:shadow-lg active:translate-y-0 sm:mt-6 sm:px-8 sm:text-sm"
           >
             Explore Products
           </NavLink>
