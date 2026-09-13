@@ -244,7 +244,9 @@ function App() {
   aria-label="Previous image"
   className="absolute left-1 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/30 text-2xl font-light text-white shadow-lg backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-black/50 active:scale-95"
 >
-  <span className="-translate-y-1">‹</span>
+  <span className="flex items-center justify-center leading-none -translate-y-1">
+    ‹
+  </span>
 </button>
 
 {/* RIGHT ARROW */}
@@ -255,7 +257,9 @@ function App() {
   aria-label="Next image"
   className="absolute right-1 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/30 text-2xl font-light text-white shadow-lg backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-black/50 active:scale-95"
 >
-  <span className="-translate-y-1">›</span>
+  <span className="flex items-center justify-center leading-none -translate-y-1">
+    ›
+  </span>
 </button>
 
                   {/* SLIDER DOTS */}
