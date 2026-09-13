@@ -242,8 +242,7 @@ function App() {
                     type="button"
                     onClick={previousSlide}
                     aria-label="Previous image"
-                    className="absolute left top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/30 text-2xl font-light text-white shadow-lg backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-black/50 active:scale-95 sm:left-1 sm:h-7 sm:w-7 sm:text-3xl"
-                  >
+                    className="absolute left-1 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/30 text-2xl font-light text-white shadow-lg backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-black/50 active:scale-95"                  >
                     <span className="-translate-y-1">‹</span>
                   </button>
 
@@ -253,8 +252,7 @@ function App() {
                     type="button"
                     onClick={nextSlide}
                     aria-label="Next image"
-                    className="absolute right-2 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/30 text-2xl font-light text-white shadow-lg backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-black/50 active:scale-95 sm:right-1 sm:h-7 sm:w-7 sm:text-3xl"
-                  >
+                    className="absolute right-1 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/30 text-2xl font-light text-white shadow-lg backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-black/50 active:scale-95"                  >
                     <span className="-translate-y-1">›</span>
                   </button>
 
