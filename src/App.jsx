@@ -121,18 +121,295 @@ function App() {
     },
   ];
 
-  const heroImages = trendingProducts.map((product) => product.image);
+  const heroImages = trendingProducts.map(
+    (product) => product.image
+  );
+
+  // =========================================================
+  // WELCOME BOY VOICE
+  // =========================================================
+  //
+  // Voice plays:
+  // 1. First website open
+  // 2. Browser refresh / reload
+  // 3. Website close karke dobara open
+  //
+  // Voice does NOT play:
+  // 1. Home -> Products -> Home
+  // 2. Home -> Product Details -> Home
+  // 3. Home -> any route -> Home
+  //
+  // =========================================================
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setVisible(true);
-    }, 50);
+    setVisible(true);
 
-    return () => clearTimeout(timer);
+    if (!("speechSynthesis" in window)) {
+      return;
+    }
+
+    let hasPlayed = false;
+
+    // =========================================================
+    // IMPORTANT
+    // =========================================================
+    //
+    // React Router par Home dobara mount hone par bhi ye flag
+    // same browser page ke andar voice ko repeat hone se rokta hai.
+    //
+    // Refresh/reload par browser JavaScript memory reset karta hai,
+    // is liye voice dobara play hogi.
+    //
+    // =========================================================
+
+    if (window.__hassanTechWelcomePlayed === true) {
+      return;
+    }
+
+    // =========================================================
+    // PLAY WELCOME
+    // =========================================================
+
+    const playWelcome = () => {
+      if (hasPlayed) {
+        return;
+      }
+
+      if (window.__hassanTechWelcomePlayed === true) {
+        hasPlayed = true;
+        return;
+      }
+
+      const voices = window.speechSynthesis.getVoices();
+
+      if (!voices || voices.length === 0) {
+        return;
+      }
+
+      // =======================================================
+      // FEMALE VOICES BLOCK
+      // =======================================================
+
+      const femaleVoicePattern =
+        /female|zira|samantha|susan|hazel|aria|jenny|libby|sonia|eva|emma|sarah|linda|heera|microsoft zira|google us english female/i;
+
+      // =======================================================
+      // KNOWN MALE VOICES
+      // =======================================================
+
+      const maleVoicePattern =
+        /david|mark|guy|ryan|george|daniel|alex|fred|tom|james|microsoft david|microsoft mark|microsoft guy|google uk english male|google us english male|male/i;
+
+      // =======================================================
+      // FIRST PRIORITY
+      // Known male voices
+      // =======================================================
+
+      const maleVoice =
+        voices.find(
+          (voice) =>
+            maleVoicePattern.test(voice.name) &&
+            !femaleVoicePattern.test(voice.name)
+        ) ||
+        voices.find(
+          (voice) =>
+            voice.lang.toLowerCase() === "en-pk" &&
+            !femaleVoicePattern.test(voice.name) &&
+            maleVoicePattern.test(voice.name)
+        ) ||
+        voices.find(
+          (voice) =>
+            voice.lang.toLowerCase() === "ur-pk" &&
+            !femaleVoicePattern.test(voice.name) &&
+            maleVoicePattern.test(voice.name)
+        ) ||
+        voices.find(
+          (voice) =>
+            voice.lang.toLowerCase().startsWith("en") &&
+            !femaleVoicePattern.test(voice.name) &&
+            maleVoicePattern.test(voice.name)
+        );
+
+      // =======================================================
+      // SECOND PRIORITY
+      // English voice which is not known female
+      // =======================================================
+
+      const safeMaleVoice =
+        maleVoice ||
+        voices.find(
+          (voice) =>
+            voice.lang.toLowerCase().startsWith("en") &&
+            !femaleVoicePattern.test(voice.name)
+        );
+
+      // =======================================================
+      // Don't play if only female voices are available
+      // =======================================================
+
+      if (!safeMaleVoice) {
+        console.log(
+          "No suitable male voice found. Female voice blocked."
+        );
+        return;
+      }
+
+      // =======================================================
+      // WELCOME MESSAGE
+      // =======================================================
+
+      const speech = new SpeechSynthesisUtterance(
+        "Assalam Alaikum Sir or Mam Welcome to Hassan Tech Store."
+      );
+
+      // =======================================================
+      // BOY VOICE SETTINGS
+      // =======================================================
+
+      speech.voice = safeMaleVoice;
+      speech.lang = safeMaleVoice.lang || "en-US";
+
+      speech.rate = 0.82;
+      speech.pitch = 0.72;
+      speech.volume = 1;
+
+      // =======================================================
+      // STOP PREVIOUS SPEECH
+      // =======================================================
+
+      window.speechSynthesis.cancel();
+
+      // =======================================================
+      // VOICE STARTED
+      // =======================================================
+
+      speech.onstart = () => {
+        hasPlayed = true;
+
+        // This flag survives React route navigation.
+        window.__hassanTechWelcomePlayed = true;
+      };
+
+      // =======================================================
+      // VOICE FINISHED
+      // =======================================================
+
+      speech.onend = () => {
+        hasPlayed = true;
+
+        window.__hassanTechWelcomePlayed = true;
+      };
+
+      // =======================================================
+      // VOICE ERROR
+      // =======================================================
+
+      speech.onerror = () => {
+        hasPlayed = false;
+      };
+
+      // =======================================================
+      // START SPEECH
+      // =======================================================
+
+      window.speechSynthesis.speak(speech);
+    };
+
+    // =========================================================
+    // TRY TO PLAY IMMEDIATELY
+    // =========================================================
+
+    playWelcome();
+
+    // =========================================================
+    // BROWSER VOICES MAY LOAD LATER
+    // =========================================================
+
+    const handleVoicesChanged = () => {
+      if (!hasPlayed) {
+        playWelcome();
+      }
+    };
+
+    window.speechSynthesis.addEventListener(
+      "voiceschanged",
+      handleVoicesChanged
+    );
+
+    // =========================================================
+    // AUTOPLAY FALLBACK
+    // =========================================================
+
+    const handleFirstInteraction = () => {
+      if (!hasPlayed) {
+        playWelcome();
+      }
+
+      window.removeEventListener(
+        "click",
+        handleFirstInteraction
+      );
+
+      window.removeEventListener(
+        "touchstart",
+        handleFirstInteraction
+      );
+
+      window.removeEventListener(
+        "keydown",
+        handleFirstInteraction
+      );
+    };
+
+    window.addEventListener(
+      "click",
+      handleFirstInteraction
+    );
+
+    window.addEventListener(
+      "touchstart",
+      handleFirstInteraction
+    );
+
+    window.addEventListener(
+      "keydown",
+      handleFirstInteraction
+    );
+
+    // =========================================================
+    // CLEANUP
+    // =========================================================
+
+    return () => {
+      window.speechSynthesis.removeEventListener(
+        "voiceschanged",
+        handleVoicesChanged
+      );
+
+      window.removeEventListener(
+        "click",
+        handleFirstInteraction
+      );
+
+      window.removeEventListener(
+        "touchstart",
+        handleFirstInteraction
+      );
+
+      window.removeEventListener(
+        "keydown",
+        handleFirstInteraction
+      );
+    };
   }, []);
+
+  // =========================================================
+  // CAROUSEL
+  // =========================================================
 
   const nextSlide = () => {
     setDirection("next");
+
     setCurrentSlide((prev) =>
       prev === heroImages.length - 1 ? 0 : prev + 1
     );
@@ -140,6 +417,7 @@ function App() {
 
   const previousSlide = () => {
     setDirection("prev");
+
     setCurrentSlide((prev) =>
       prev === 0 ? heroImages.length - 1 : prev - 1
     );
@@ -147,9 +425,13 @@ function App() {
 
   return (
     <main className="min-h-screen overflow-x-hidden bg-gray-100">
-      {/* HERO */}
+
+      {/* =====================================================
+          HERO
+      ===================================================== */}
 
       <section className="relative overflow-hidden bg-gradient-to-r from-orange-500 via-orange-500 to-orange-400">
+
         <div className="absolute -right-20 -top-20 h-60 w-60 rounded-full bg-white/10 blur-3xl sm:h-80 sm:w-80" />
 
         <div className="absolute -bottom-32 left-1/3 h-60 w-60 rounded-full bg-yellow-300/10 blur-3xl sm:h-72 sm:w-72" />
@@ -161,7 +443,9 @@ function App() {
               : "translate-y-8 opacity-0"
           }`}
         >
+
           <div className="w-full max-w-2xl text-center md:text-left">
+
             <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-orange-100 sm:text-sm sm:tracking-[0.25em]">
               Welcome to Hassan Tech Store
             </p>
@@ -174,10 +458,12 @@ function App() {
             </h1>
 
             <p className="mx-auto mt-5 max-w-xl text-sm leading-6 text-orange-50 sm:leading-7 sm:text-base md:mx-0">
-              Discover the latest technology, premium electronics, gaming products and much more at amazing prices.
+              Discover the latest technology, premium electronics,
+              gaming products and much more at amazing prices.
             </p>
 
             <div className="mt-6 flex flex-wrap justify-center gap-3 sm:mt-7 md:justify-start">
+
               <NavLink
                 to="/products"
                 className="rounded-full bg-white px-5 py-3 text-xs font-bold text-orange-600 shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-orange-50 hover:shadow-xl active:translate-y-0 sm:px-7 sm:text-sm"
@@ -191,18 +477,26 @@ function App() {
               >
                 Explore Products
               </NavLink>
+
             </div>
           </div>
 
-          {/* HERO CAROUSEL */}
+          {/* =================================================
+              HERO CAROUSEL
+          ================================================= */}
 
           <div className="w-full max-w-sm md:max-w-lg">
+
             <div className="relative">
+
               <div className="absolute -inset-2 rounded-[2rem] bg-white/20 blur-xl" />
 
               <div className="relative overflow-hidden rounded-[1.5rem] border border-white/30 bg-white/10 p-1.5 shadow-2xl backdrop-blur-sm sm:rounded-[2rem] sm:p-2">
+
                 <div className="relative h-[230px] overflow-hidden rounded-[1.2rem] bg-white sm:h-[330px] sm:rounded-[1.5rem] md:h-[350px]">
+
                   {heroImages.map((image, index) => {
+
                     let slidePosition = "translate-x-full";
 
                     if (index === currentSlide) {
@@ -238,41 +532,45 @@ function App() {
 
                   {/* LEFT ARROW */}
 
-<button
-  type="button"
-  onClick={previousSlide}
-  aria-label="Previous image"
-  className="absolute left-2 top-1/2 z-30 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/30 text-2xl font-light leading-none text-white shadow-lg backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-black/50 active:scale-95 sm:left-2"
->
-  <span className="flex h-full w-full items-center justify-center pb-1">
-    ‹
-  </span>
-</button>
+                  <button
+                    type="button"
+                    onClick={previousSlide}
+                    aria-label="Previous image"
+                    className="absolute left-2 top-1/2 z-30 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/30 text-2xl font-light leading-none text-white shadow-lg backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-black/50 active:scale-95"
+                  >
+                    <span className="flex h-full w-full items-center justify-center pb-1">
+                      ‹
+                    </span>
+                  </button>
 
-{/* RIGHT ARROW */}
+                  {/* RIGHT ARROW */}
 
-<button
-  type="button"
-  onClick={nextSlide}
-  aria-label="Next image"
-  className="absolute right-2 top-1/2 z-30 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/30 text-2xl font-light leading-none text-white shadow-lg backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-black/50 active:scale-95 sm:right-2"
->
-  <span className="flex h-full w-full items-center justify-center pb-1">
-    ›
-  </span>
-</button>
+                  <button
+                    type="button"
+                    onClick={nextSlide}
+                    aria-label="Next image"
+                    className="absolute right-2 top-1/2 z-30 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/30 text-2xl font-light leading-none text-white shadow-lg backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-black/50 active:scale-95"
+                  >
+                    <span className="flex h-full w-full items-center justify-center pb-1">
+                      ›
+                    </span>
+                  </button>
 
                   {/* SLIDER DOTS */}
 
                   <div className="absolute bottom-2 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1 rounded-full border border-white/20 bg-black/25 px-2 py-1 backdrop-blur-md sm:bottom-0">
+
                     {heroImages.map((_, index) => (
                       <button
                         key={index}
                         type="button"
                         onClick={() => {
                           setDirection(
-                            index > currentSlide ? "next" : "prev"
+                            index > currentSlide
+                              ? "next"
+                              : "prev"
                           );
+
                           setCurrentSlide(index);
                         }}
                         aria-label={`Go to image ${index + 1}`}
@@ -283,7 +581,9 @@ function App() {
                         }`}
                       />
                     ))}
+
                   </div>
+
                 </div>
               </div>
             </div>
@@ -291,9 +591,12 @@ function App() {
         </div>
       </section>
 
-      {/* CATEGORIES */}
+      {/* =====================================================
+          CATEGORIES
+      ===================================================== */}
 
       <section className="mx-auto max-w-7xl px-3 py-7 sm:px-4 sm:py-8">
+
         <div
           className={`mb-5 flex items-end justify-between gap-3 transition-all duration-700 ${
             visible
@@ -301,7 +604,9 @@ function App() {
               : "translate-y-5 opacity-0"
           }`}
         >
+
           <div className="min-w-0">
+
             <p className="text-xs font-bold uppercase tracking-widest text-orange-500">
               Explore
             </p>
@@ -309,6 +614,7 @@ function App() {
             <h2 className="mt-1 text-xl font-black text-gray-800 sm:text-2xl">
               Categories
             </h2>
+
           </div>
 
           <NavLink
@@ -317,10 +623,13 @@ function App() {
           >
             View All
           </NavLink>
+
         </div>
 
         <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-4 sm:gap-4 md:grid-cols-6">
+
           {categories.map((category, index) => (
+
             <NavLink
               key={category.name}
               to="/products"
@@ -333,24 +642,33 @@ function App() {
                   : "translate-y-5 opacity-0"
               }`}
             >
+
               <div className="mx-auto flex h-16 w-16 items-center justify-center overflow-hidden rounded-lg bg-gray-50 sm:h-24 sm:w-24 sm:rounded-xl">
+
                 <img
                   src={category.image}
                   alt={category.name}
                   className="h-full w-full object-cover transition-all duration-500 group-hover:scale-110"
                 />
+
               </div>
 
               <p className="mt-2 truncate text-[11px] font-bold text-gray-700 sm:mt-3 sm:text-sm">
                 {category.name}
               </p>
+
             </NavLink>
+
           ))}
+
         </div>
 
-        {/* TRENDING */}
+        {/* ===================================================
+            TRENDING
+        =================================================== */}
 
         <div className="mt-8 sm:mt-10">
+
           <div
             className={`mb-5 flex items-center justify-between gap-3 transition-all duration-700 ${
               visible
@@ -358,7 +676,9 @@ function App() {
                 : "translate-y-5 opacity-0"
             }`}
           >
+
             <div className="min-w-0">
+
               <p className="text-xs font-bold uppercase tracking-widest text-orange-500">
                 Featured
               </p>
@@ -366,6 +686,7 @@ function App() {
               <h2 className="mt-1 text-xl font-black text-gray-800 sm:text-2xl">
                 Trending Now
               </h2>
+
             </div>
 
             <NavLink
@@ -374,10 +695,13 @@ function App() {
             >
               View All
             </NavLink>
+
           </div>
 
           <div className="flex gap-3 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-4">
+
             {trendingProducts.map((product, index) => (
+
               <div
                 key={product.id}
                 style={{
@@ -389,15 +713,19 @@ function App() {
                     : "translate-y-5 opacity-0"
                 }`}
               >
+
                 <div className="flex h-40 items-center justify-center overflow-hidden bg-gray-50 p-4 sm:h-48 sm:p-5">
+
                   <img
                     src={product.image}
                     alt={product.name}
                     className="h-full w-full object-contain transition-all duration-500 group-hover:scale-110"
                   />
+
                 </div>
 
                 <div className="p-3 sm:p-4">
+
                   <h3 className="line-clamp-2 min-h-10 text-xs font-semibold text-gray-700 sm:text-sm">
                     {product.name}
                   </h3>
@@ -416,17 +744,24 @@ function App() {
                   >
                     View Details
                   </NavLink>
+
                 </div>
               </div>
+
             ))}
+
           </div>
         </div>
       </section>
 
-      {/* POPULAR */}
+      {/* =====================================================
+          POPULAR
+      ===================================================== */}
 
       <section className="bg-white py-8 sm:py-10">
+
         <div className="mx-auto max-w-7xl px-3 sm:px-4">
+
           <div
             className={`mb-5 flex items-center justify-between gap-3 transition-all duration-700 sm:mb-6 ${
               visible
@@ -434,7 +769,9 @@ function App() {
                 : "translate-y-5 opacity-0"
             }`}
           >
+
             <div className="min-w-0">
+
               <p className="text-xs font-bold uppercase tracking-widest text-orange-500">
                 Featured Collection
               </p>
@@ -442,6 +779,7 @@ function App() {
               <h2 className="mt-1 text-xl font-black text-gray-800 sm:text-2xl">
                 Popular Products
               </h2>
+
             </div>
 
             <NavLink
@@ -450,10 +788,13 @@ function App() {
             >
               View All
             </NavLink>
+
           </div>
 
           <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
+
             {popularProducts.map((product, index) => (
+
               <div
                 key={product.id}
                 style={{
@@ -465,15 +806,19 @@ function App() {
                     : "translate-y-5 opacity-0"
                 }`}
               >
+
                 <div className="flex h-32 items-center justify-center overflow-hidden rounded-t-xl bg-white p-3 sm:h-40 sm:rounded-t-2xl sm:p-4">
+
                   <img
                     src={product.image}
                     alt={product.name}
                     className="h-full w-full object-contain transition-all duration-500 group-hover:scale-110"
                   />
+
                 </div>
 
                 <div className="p-2.5 sm:p-3">
+
                   <h3 className="line-clamp-2 min-h-9 text-[11px] font-semibold text-gray-700 sm:min-h-10 sm:text-xs">
                     {product.name}
                   </h3>
@@ -488,21 +833,28 @@ function App() {
 
                   <NavLink
                     to={`/products/${product.id}`}
-                    className="mt-3 block rounded-full bg-orange-500 py-2 text-center text-[11px] font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-orange-600 sm:text-xs"
+                    className="mt-3 block rounded-full bg-orange-500 py-2 text-center text-[11px] font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-orange-600 hover:shadow-md sm:text-xs"
                   >
                     View Details
                   </NavLink>
+
                 </div>
               </div>
+
             ))}
+
           </div>
         </div>
       </section>
 
-      {/* WHY SHOP WITH US */}
+      {/* =====================================================
+          WHY SHOP WITH US
+      ===================================================== */}
 
       <section className="mx-auto max-w-7xl px-3 py-8 sm:px-4 sm:py-10">
+
         <div className="mb-5 text-center sm:mb-6">
+
           <p className="text-xs font-bold uppercase tracking-widest text-orange-500">
             Shop With Confidence
           </p>
@@ -510,9 +862,11 @@ function App() {
           <h2 className="mt-2 text-xl font-black text-gray-800 sm:text-2xl">
             Why Choose Hassan Tech Store?
           </h2>
+
         </div>
 
         <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 md:grid-cols-4">
+
           {[
             {
               symbol: "✓",
@@ -535,6 +889,7 @@ function App() {
               text: "Helpful support whenever you need assistance.",
             },
           ].map((item, index) => (
+
             <div
               key={item.title}
               style={{
@@ -546,6 +901,7 @@ function App() {
                   : "translate-y-5 opacity-0"
               }`}
             >
+
               <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-orange-100 text-lg text-orange-500 transition-all duration-300 hover:scale-110 sm:h-12 sm:w-12 sm:text-xl">
                 {item.symbol}
               </div>
@@ -557,14 +913,20 @@ function App() {
               <p className="mt-2 text-xs leading-5 text-gray-500">
                 {item.text}
               </p>
+
             </div>
+
           ))}
+
         </div>
       </section>
 
-      {/* EXPLORE MORE */}
+      {/* =====================================================
+          EXPLORE MORE
+      ===================================================== */}
 
       <section className="mx-auto max-w-7xl px-3 pb-8 sm:px-4 sm:pb-12">
+
         <div
           className={`rounded-xl bg-white px-4 py-8 text-center shadow-sm transition-all duration-700 hover:shadow-md sm:rounded-2xl sm:px-6 sm:py-10 ${
             visible
@@ -572,6 +934,7 @@ function App() {
               : "translate-y-5 opacity-0"
           }`}
         >
+
           <p className="text-xs font-bold uppercase tracking-widest text-orange-500 sm:text-sm">
             Hassan Tech Store
           </p>
@@ -591,8 +954,10 @@ function App() {
           >
             Explore Products
           </NavLink>
+
         </div>
       </section>
+
     </main>
   );
 }
