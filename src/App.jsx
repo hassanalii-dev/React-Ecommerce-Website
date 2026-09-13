@@ -127,16 +127,16 @@ function App() {
   // WELCOME BOY VOICE
   // =========================================================
   //
-  // Plays:
-  // - First website open
-  // - Browser refresh / reload
-  // - Website close karke dobara open
-  // - Mobile par autoplay block ho to first tap par
+  // Voice:
+  // - Fresh website open par play hogi
+  // - Browser refresh par play hogi
+  // - Website close karke dobara open karne par play hogi
+  // - Mobile par first touch par retry hogi
   //
-  // Does NOT play:
-  // - Home -> Products -> Home
-  // - Home -> Details -> Home
-  // - Home -> any route -> Home
+  // Voice:
+  // - Home -> Products -> Home par dobara nahi chalegi
+  // - Home -> Details -> Home par dobara nahi chalegi
+  // - React Router remount par dobara nahi chalegi
   //
   // =========================================================
 
@@ -147,12 +147,13 @@ function App() {
       return;
     }
 
-    // ---------------------------------------------------------
-    // Prevent voice when Home component remounts because of
-    // React Router navigation.
-    // ---------------------------------------------------------
-
+    // Already played on this page lifetime
     if (window.__hassanTechWelcomePlayed === true) {
+      return;
+    }
+
+    // Another App instance is already speaking
+    if (window.__hassanTechWelcomePlaying === true) {
       return;
     }
 
@@ -160,7 +161,7 @@ function App() {
     let speechStarted = false;
 
     // =========================================================
-    // FEMALE VOICES BLOCK
+    // FEMALE VOICE FILTER
     // =========================================================
 
     const femaleVoicePattern =
@@ -174,7 +175,7 @@ function App() {
       /david|mark|guy|ryan|george|daniel|alex|fred|tom|james|microsoft david|microsoft mark|microsoft guy|google uk english male|google us english male|male/i;
 
     // =========================================================
-    // FIND MALE VOICE
+    // FIND BEST MALE VOICE
     // =========================================================
 
     const getMaleVoice = () => {
@@ -184,7 +185,10 @@ function App() {
         return null;
       }
 
-      // First priority: known male voices
+      // -------------------------------------------------------
+      // 1. Known male voice
+      // -------------------------------------------------------
+
       const knownMaleVoice = voices.find(
         (voice) =>
           maleVoicePattern.test(voice.name) &&
@@ -195,9 +199,13 @@ function App() {
         return knownMaleVoice;
       }
 
-      // Second priority: English male voice
+      // -------------------------------------------------------
+      // 2. English male voice
+      // -------------------------------------------------------
+
       const englishMaleVoice = voices.find(
         (voice) =>
+          voice.lang &&
           voice.lang.toLowerCase().startsWith("en") &&
           maleVoicePattern.test(voice.name) &&
           !femaleVoicePattern.test(voice.name)
@@ -207,9 +215,13 @@ function App() {
         return englishMaleVoice;
       }
 
-      // Third priority: Pakistani English voice
+      // -------------------------------------------------------
+      // 3. Pakistani English voice
+      // -------------------------------------------------------
+
       const pakistanVoice = voices.find(
         (voice) =>
+          voice.lang &&
           voice.lang.toLowerCase() === "en-pk" &&
           !femaleVoicePattern.test(voice.name)
       );
@@ -218,9 +230,13 @@ function App() {
         return pakistanVoice;
       }
 
-      // Fourth priority: Urdu male voice
+      // -------------------------------------------------------
+      // 4. Urdu male voice
+      // -------------------------------------------------------
+
       const urduMaleVoice = voices.find(
         (voice) =>
+          voice.lang &&
           voice.lang.toLowerCase() === "ur-pk" &&
           maleVoicePattern.test(voice.name) &&
           !femaleVoicePattern.test(voice.name)
@@ -230,14 +246,30 @@ function App() {
         return urduMaleVoice;
       }
 
-      // Final safe English fallback
+      // -------------------------------------------------------
+      // 5. Safe English fallback
+      // -------------------------------------------------------
+
       const safeEnglishVoice = voices.find(
         (voice) =>
+          voice.lang &&
           voice.lang.toLowerCase().startsWith("en") &&
           !femaleVoicePattern.test(voice.name)
       );
 
-      return safeEnglishVoice || null;
+      if (safeEnglishVoice) {
+        return safeEnglishVoice;
+      }
+
+      // -------------------------------------------------------
+      // 6. Final non-female fallback
+      // -------------------------------------------------------
+
+      const safeVoice = voices.find(
+        (voice) => !femaleVoicePattern.test(voice.name)
+      );
+
+      return safeVoice || null;
     };
 
     // =========================================================
@@ -254,8 +286,14 @@ function App() {
         return;
       }
 
+      // Prevent duplicate speech
+      if (window.__hassanTechWelcomePlaying === true) {
+        return;
+      }
+
       const maleVoice = getMaleVoice();
 
+      // Voices may not be loaded yet
       if (!maleVoice) {
         return;
       }
@@ -264,48 +302,56 @@ function App() {
       window.speechSynthesis.cancel();
 
       const speech = new SpeechSynthesisUtterance(
-        "Assalam Alaikum Sir or Mam Welcome to Hassan Tech Store."
+        "Assalam Alaikum Sir Or Mam Welcome to Hassan Tech Store."
       );
 
       speech.voice = maleVoice;
       speech.lang = maleVoice.lang || "en-US";
 
-      // Smooth, slightly deep boy voice
+      // Slightly deep and smooth voice
       speech.rate = 0.82;
-      speech.pitch = 0.72;
+      speech.pitch = 0.65;
       speech.volume = 1;
 
+      // IMPORTANT:
+      // Set this BEFORE speak()
+      // so React StrictMode cannot create duplicate speech
+      window.__hassanTechWelcomePlaying = true;
+
       // =======================================================
-      // VOICE START
+      // SPEECH START
       // =======================================================
 
       speech.onstart = () => {
         speechStarted = true;
         hasPlayed = true;
 
-        // This prevents React route navigation from
-        // playing voice again.
         window.__hassanTechWelcomePlayed = true;
+        window.__hassanTechWelcomePlaying = false;
       };
 
       // =======================================================
-      // VOICE END
+      // SPEECH END
       // =======================================================
 
       speech.onend = () => {
-        hasPlayed = true;
         speechStarted = true;
+        hasPlayed = true;
 
         window.__hassanTechWelcomePlayed = true;
+        window.__hassanTechWelcomePlaying = false;
       };
 
       // =======================================================
-      // VOICE ERROR
+      // SPEECH ERROR
       // =======================================================
 
       speech.onerror = () => {
         speechStarted = false;
         hasPlayed = false;
+
+        // Allow another attempt after mobile interaction
+        window.__hassanTechWelcomePlaying = false;
       };
 
       // =======================================================
@@ -331,26 +377,27 @@ function App() {
     );
 
     // =========================================================
-    // FIRST AUTOMATIC ATTEMPT
+    // INITIAL ATTEMPT
     // =========================================================
 
-    playWelcome();
+    setTimeout(() => {
+      playWelcome();
+    }, 300);
 
     // =========================================================
     // MOBILE + DESKTOP USER INTERACTION
     // =========================================================
-    //
-    // Mobile browsers may block speech autoplay.
-    // First tap will then start the voice.
-    //
-    // =========================================================
 
     const handleUserInteraction = () => {
-      if (!hasPlayed && !speechStarted) {
+      if (
+        !hasPlayed &&
+        !speechStarted &&
+        window.__hassanTechWelcomePlayed !== true
+      ) {
         playWelcome();
       }
 
-      // Remove all listeners after first interaction
+      // Remove listeners after first interaction
       window.removeEventListener(
         "click",
         handleUserInteraction
