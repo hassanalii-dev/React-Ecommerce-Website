@@ -1,3 +1,5 @@
+// App.jsx
+
 import { NavLink } from "react-router";
 import { useEffect, useState } from "react";
 
@@ -145,6 +147,8 @@ function App() {
 
   return (
     <main className="min-h-screen overflow-x-hidden bg-gray-100">
+      {/* HERO */}
+
       <section className="relative overflow-hidden bg-gradient-to-r from-orange-500 via-orange-500 to-orange-400">
         <div className="absolute -right-20 -top-20 h-60 w-60 rounded-full bg-white/10 blur-3xl sm:h-80 sm:w-80" />
 
@@ -170,8 +174,7 @@ function App() {
             </h1>
 
             <p className="mx-auto mt-5 max-w-xl text-sm leading-6 text-orange-50 sm:leading-7 sm:text-base md:mx-0">
-              Discover the latest technology, premium electronics, gaming
-              products and much more at amazing prices.
+              Discover the latest technology, premium electronics, gaming products and much more at amazing prices.
             </p>
 
             <div className="mt-6 flex flex-wrap justify-center gap-3 sm:mt-7 md:justify-start">
@@ -190,6 +193,8 @@ function App() {
               </NavLink>
             </div>
           </div>
+
+          {/* HERO CAROUSEL */}
 
           <div className="w-full max-w-sm md:max-w-lg">
             <div className="relative">
@@ -215,7 +220,8 @@ function App() {
 
                     if (
                       direction === "prev" &&
-                      index === (currentSlide + 1) % heroImages.length
+                      index ===
+                        (currentSlide + 1) % heroImages.length
                     ) {
                       slidePosition = "translate-x-full";
                     }
@@ -230,25 +236,31 @@ function App() {
                     );
                   })}
 
-                  <button
-                    type="button"
-                    onClick={previousSlide}
-                    aria-label="Previous image"
-                    className="absolute left-1 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/30 text-2xl font-light text-white shadow-lg backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-black/50 active:scale-95"
-                  >
-                    <span className="-translate-y-1">‹</span>
-                  </button>
+                  {/* LEFT ARROW */}
 
-                  <button
-                    type="button"
-                    onClick={nextSlide}
-                    aria-label="Next image"
-                    className="absolute right-1 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/30 text-2xl font-light text-white shadow-lg backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-black/50 active:scale-95"
-                  >
-                    <span className="-translate-y-1">›</span>
-                  </button>
+<button
+  type="button"
+  onClick={previousSlide}
+  aria-label="Previous image"
+  className="absolute left-1 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/30 text-2xl font-light text-white shadow-lg backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-black/50 active:scale-95"
+>
+  <span className="-translate-y-1">‹</span>
+</button>
 
-                  <div className="absolute bottom-2 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1 rounded-full border border-white/20 bg-black/25 px-2 py-1 backdrop-blur-md sm:bottom-3">
+{/* RIGHT ARROW */}
+
+<button
+  type="button"
+  onClick={nextSlide}
+  aria-label="Next image"
+  className="absolute right-1 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/30 text-2xl font-light text-white shadow-lg backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-black/50 active:scale-95"
+>
+  <span className="-translate-y-1">›</span>
+</button>
+
+                  {/* SLIDER DOTS */}
+
+                  <div className="absolute bottom-2 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1 rounded-full border border-white/20 bg-black/25 px-2 py-1 backdrop-blur-md sm:bottom-0">
                     {heroImages.map((_, index) => (
                       <button
                         key={index}
@@ -274,6 +286,8 @@ function App() {
           </div>
         </div>
       </section>
+
+      {/* CATEGORIES */}
 
       <section className="mx-auto max-w-7xl px-3 py-7 sm:px-4 sm:py-8">
         <div
@@ -329,6 +343,8 @@ function App() {
             </NavLink>
           ))}
         </div>
+
+        {/* TRENDING */}
 
         <div className="mt-8 sm:mt-10">
           <div
@@ -403,6 +419,8 @@ function App() {
         </div>
       </section>
 
+      {/* POPULAR */}
+
       <section className="bg-white py-8 sm:py-10">
         <div className="mx-auto max-w-7xl px-3 sm:px-4">
           <div
@@ -466,7 +484,7 @@ function App() {
 
                   <NavLink
                     to={`/products/${product.id}`}
-                    className="mt-3 block rounded-full bg-orange-500 py-2 text-center text-[11px] font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-orange-600 hover:shadow-md sm:text-xs"
+                    className="mt-3 block rounded-full bg-orange-500 py-2 text-center text-[11px] font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-orange-600 sm:text-xs"
                   >
                     View Details
                   </NavLink>
@@ -476,6 +494,8 @@ function App() {
           </div>
         </div>
       </section>
+
+      {/* WHY SHOP WITH US */}
 
       <section className="mx-auto max-w-7xl px-3 py-8 sm:px-4 sm:py-10">
         <div className="mb-5 text-center sm:mb-6">
@@ -538,6 +558,8 @@ function App() {
         </div>
       </section>
 
+      {/* EXPLORE MORE */}
+
       <section className="mx-auto max-w-7xl px-3 pb-8 sm:px-4 sm:pb-12">
         <div
           className={`rounded-xl bg-white px-4 py-8 text-center shadow-sm transition-all duration-700 hover:shadow-md sm:rounded-2xl sm:px-6 sm:py-10 ${
@@ -555,8 +577,8 @@ function App() {
           </h2>
 
           <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-gray-500">
-            Browse our complete collection and find the products you are
-            looking for.
+            Browse our complete collection and find the products
+            you are looking for.
           </p>
 
           <NavLink
