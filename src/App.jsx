@@ -9,30 +9,12 @@ function App() {
   const [direction, setDirection] = useState("next");
 
   const categories = [
-    {
-      name: "Mobiles",
-      image: "/image copy.png",
-    },
-    {
-      name: "Laptops",
-      image: "/image copy 9.png",
-    },
-    {
-      name: "Headphones",
-      image: "/image copy 50.png",
-    },
-    {
-      name: "Watches",
-      image: "/image copy 2.png",
-    },
-    {
-      name: "Cameras",
-      image: "/image copy 36.png",
-    },
-    {
-      name: "Accessories",
-      image: "/image copy 39.png",
-    },
+    { name: "Mobiles", image: "/image copy.png" },
+    { name: "Laptops", image: "/image copy 9.png" },
+    { name: "Headphones", image: "/image copy 50.png" },
+    { name: "Watches", image: "/image copy 2.png" },
+    { name: "Cameras", image: "/image copy 36.png" },
+    { name: "Accessories", image: "/image copy 39.png" },
   ];
 
   const trendingProducts = [
@@ -139,9 +121,7 @@ function App() {
     },
   ];
 
-  const heroImages = trendingProducts.map(
-    (product) => product.image
-  );
+  const heroImages = trendingProducts.map((product) => product.image);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -153,7 +133,6 @@ function App() {
 
   const nextSlide = () => {
     setDirection("next");
-
     setCurrentSlide((prev) =>
       prev === heroImages.length - 1 ? 0 : prev + 1
     );
@@ -161,7 +140,6 @@ function App() {
 
   const previousSlide = () => {
     setDirection("prev");
-
     setCurrentSlide((prev) =>
       prev === 0 ? heroImages.length - 1 : prev - 1
     );
@@ -264,7 +242,7 @@ function App() {
                     type="button"
                     onClick={previousSlide}
                     aria-label="Previous image"
-                    className="absolute left-1 top-1/2 z-10 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/25 text-3xl font-light text-white shadow-lg backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-black/45 active:scale-95"
+                    className="absolute left-2 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/30 text-3xl font-light text-white shadow-lg backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-black/50 active:scale-95 sm:left-1 sm:h-7 sm:w-7"
                   >
                     <span className="-translate-y-1">‹</span>
                   </button>
@@ -275,7 +253,7 @@ function App() {
                     type="button"
                     onClick={nextSlide}
                     aria-label="Next image"
-                    className="absolute right-1 top-1/2 z-10 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/25 text-3xl font-light text-white shadow-lg backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-black/45 active:scale-95"
+                    className="absolute right-2 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/30 text-3xl font-light text-white shadow-lg backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-black/50 active:scale-95 sm:right-1 sm:h-7 sm:w-7"
                   >
                     <span className="-translate-y-1">›</span>
                   </button>
@@ -289,11 +267,8 @@ function App() {
                         type="button"
                         onClick={() => {
                           setDirection(
-                            index > currentSlide
-                              ? "next"
-                              : "prev"
+                            index > currentSlide ? "next" : "prev"
                           );
-
                           setCurrentSlide(index);
                         }}
                         aria-label={`Go to image ${index + 1}`}
