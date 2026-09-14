@@ -315,7 +315,7 @@ function Navbar() {
               Cart
 
               {cartCount > 0 && (
-                <span className="ml-2 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1.5 text-[10px] font-black text-white">
+                <span className="ml-2 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1.5 text-[10px] font-black text-white -translate-y-0.4">
                   {cartCount > 99 ? "99+" : cartCount}
                 </span>
               )}

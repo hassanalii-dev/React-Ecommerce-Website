@@ -6,8 +6,9 @@ function ProductDetail() {
 
   const [visible, setVisible] = useState(false);
   const [quantity, setQuantity] = useState(1);
+  const [addedToCart, setAddedToCart] = useState(false);
 
-    const addToCart = (goToCart = false) => {
+  const addToCart = (goToCart = false) => {
     try {
       const savedCart =
         JSON.parse(localStorage.getItem("hassanTechCart")) || [];
@@ -49,6 +50,12 @@ function ProductDetail() {
 
       if (goToCart) {
         window.location.href = "/cart";
+      } else {
+        setAddedToCart(true);
+
+        setTimeout(() => {
+          setAddedToCart(false);
+        }, 1000);
       }
     } catch (error) {
       console.error("Cart error:", error);
@@ -154,12 +161,51 @@ function ProductDetail() {
   const categories = ["Hassan Tech Store"];
 
   const prices = [
-    329999, 499999, 299999, 229999, 299999, 249999, 219999, 169999,
-    249999, 189999, 169999, 199999, 399999, 279999, 399999, 549999,
-    239999, 449999, 229999, 399999, 8999, 4999, 12999, 9999,
-    129999, 109999, 249999, 199999, 14999, 49999, 9999, 7999,
-    12999, 6999, 89999, 149999, 199999, 6999, 3999, 1999,
-    4999, 59999, 44999, 199999, 349999,
+    329999,
+    499999,
+    299999,
+    229999,
+    299999,
+    249999,
+    219999,
+    169999,
+    249999,
+    189999,
+    169999,
+    199999,
+    399999,
+    279999,
+    399999,
+    549999,
+    239999,
+    449999,
+    229999,
+    399999,
+    8999,
+    4999,
+    12999,
+    9999,
+    129999,
+    109999,
+    249999,
+    199999,
+    14999,
+    49999,
+    9999,
+    7999,
+    12999,
+    6999,
+    89999,
+    149999,
+    199999,
+    6999,
+    3999,
+    1999,
+    4999,
+    59999,
+    44999,
+    199999,
+    349999,
   ];
 
   const brands = [
@@ -319,7 +365,6 @@ function ProductDetail() {
       "Refresh Rate: 120Hz",
       "S Pen: Supported",
     ],
-
     [
       "Display: 6.9-inch Super Retina XDR",
       "Chip: Apple A19 Pro",
@@ -332,7 +377,6 @@ function ProductDetail() {
       "Refresh Rate: 120Hz ProMotion",
       "Operating System: iOS",
     ],
-
     [
       "Display: 6.3-inch OLED",
       "Processor: Google Tensor",
@@ -345,7 +389,6 @@ function ProductDetail() {
       "Refresh Rate: 120Hz",
       "Operating System: Android",
     ],
-
     [
       "Display: 6.82-inch AMOLED",
       "Processor: Snapdragon 8 Elite",
@@ -358,7 +401,6 @@ function ProductDetail() {
       "Security: In-Display Fingerprint",
       "Refresh Rate: 120Hz",
     ],
-
     [
       "Display: 6.73-inch AMOLED",
       "Processor: Snapdragon 8 Elite",
@@ -371,7 +413,6 @@ function ProductDetail() {
       "Security: In-Display Fingerprint",
       "Refresh Rate: 120Hz",
     ],
-
     [
       "Display: 6.78-inch AMOLED",
       "Processor: MediaTek Dimensity 9400",
@@ -384,7 +425,6 @@ function ProductDetail() {
       "Security: In-Display Fingerprint",
       "Refresh Rate: 120Hz",
     ],
-
     [
       "Display: 6.78-inch AMOLED",
       "Processor: MediaTek Dimensity 9400",
@@ -397,7 +437,6 @@ function ProductDetail() {
       "Security: In-Display Fingerprint",
       "Refresh Rate: 120Hz",
     ],
-
     [
       "Display: 6.78-inch AMOLED",
       "Processor: Snapdragon 8 Elite",
@@ -410,7 +449,6 @@ function ProductDetail() {
       "Security: In-Display Fingerprint",
       "Refresh Rate: 120Hz",
     ],
-
     [
       "Display: 15.6-inch Full HD",
       "Processor: Intel Core i7",
@@ -423,7 +461,6 @@ function ProductDetail() {
       "Connectivity: Wi-Fi 6, Bluetooth",
       "Cooling: Dual Fan Cooling",
     ],
-
     [
       "Display: 14-inch Full HD",
       "Processor: Intel Core i7",
@@ -436,7 +473,6 @@ function ProductDetail() {
       "Connectivity: Wi-Fi 6, Bluetooth",
       "Security: Fingerprint Reader",
     ],
-
     [
       "Display: 15.6-inch Full HD",
       "Processor: Intel Core i5",
@@ -449,7 +485,6 @@ function ProductDetail() {
       "Connectivity: Wi-Fi 6, Bluetooth",
       "Audio: Stereo Speakers",
     ],
-
     [
       "Display: 14-inch Full HD",
       "Processor: Intel Core i5",
@@ -462,7 +497,6 @@ function ProductDetail() {
       "Connectivity: Wi-Fi 6, Bluetooth",
       "Camera: HD Webcam",
     ],
-
     [
       "Display: 16-inch QHD",
       "Processor: Intel Core i9",
@@ -475,7 +509,6 @@ function ProductDetail() {
       "Operating System: Windows 11",
       "Connectivity: Wi-Fi 6E, Bluetooth",
     ],
-
     [
       "Display: 15.6-inch Full HD",
       "Processor: Intel Core i7",
@@ -488,7 +521,6 @@ function ProductDetail() {
       "Operating System: Windows 11",
       "Connectivity: Wi-Fi 6, Bluetooth",
     ],
-
     [
       "Display: 13.6-inch Liquid Retina",
       "Chip: Apple M4",
@@ -501,7 +533,6 @@ function ProductDetail() {
       "Operating System: macOS",
       "Ports: USB-C / Thunderbolt",
     ],
-
     [
       "Display: 14.2-inch Liquid Retina XDR",
       "Chip: Apple M4 Pro",
@@ -514,7 +545,6 @@ function ProductDetail() {
       "Operating System: macOS",
       "Ports: Thunderbolt / USB-C",
     ],
-
     [
       "Architecture: NVIDIA Blackwell",
       "VRAM: 12GB GDDR7",
@@ -527,7 +557,6 @@ function ProductDetail() {
       "Output: DisplayPort + HDMI",
       "Use: Gaming and AI Workloads",
     ],
-
     [
       "Architecture: NVIDIA Blackwell",
       "VRAM: 16GB GDDR7",
@@ -540,7 +569,6 @@ function ProductDetail() {
       "Output: DisplayPort + HDMI",
       "Use: High-End Gaming and AI",
     ],
-
     [
       "Architecture: AMD RDNA 4",
       "VRAM: 16GB GDDR6",
@@ -553,7 +581,6 @@ function ProductDetail() {
       "Performance: High-End Gaming",
       "Technology: AMD Smart Technologies",
     ],
-
     [
       "Processor: Intel Core i7",
       "RAM: 32GB",
@@ -566,7 +593,6 @@ function ProductDetail() {
       "Connectivity: Wi-Fi, Ethernet, Bluetooth",
       "Use: Gaming and Heavy Workloads",
     ],
-
     [
       "Switch Type: Mechanical Switches",
       "Backlight: RGB Lighting",
@@ -579,7 +605,6 @@ function ProductDetail() {
       "Build: Durable Construction",
       "Compatibility: Windows, macOS",
     ],
-
     [
       "Sensor: High Precision Optical Sensor",
       "Lighting: RGB Lighting",
@@ -592,7 +617,6 @@ function ProductDetail() {
       "Grip: Comfortable Grip",
       "Compatibility: Windows, macOS",
     ],
-
     [
       "Connection: 2.4GHz Wireless",
       "Audio: Surround Sound",
@@ -605,7 +629,6 @@ function ProductDetail() {
       "Controls: On-Headset Controls",
       "Use: Gaming and Multimedia",
     ],
-
     [
       "Connection: Wireless Connectivity",
       "Controls: Dual Analog Sticks",
@@ -618,7 +641,6 @@ function ProductDetail() {
       "Controls: Trigger Buttons",
       "Use: Gaming",
     ],
-
     [
       "Display: LED Panel",
       "Resolution: 4K Ultra HD",
@@ -631,7 +653,6 @@ function ProductDetail() {
       "Remote: Smart Remote Control",
       "Use: Streaming and Entertainment",
     ],
-
     [
       "Display: 4K UHD",
       "Processor: Samsung Crystal Processor",
@@ -644,7 +665,6 @@ function ProductDetail() {
       "Streaming: Smart Streaming Apps",
       "Resolution: 3840 × 2160",
     ],
-
     [
       "Display: OLED Panel",
       "Resolution: 4K Ultra HD",
@@ -657,7 +677,6 @@ function ProductDetail() {
       "Gaming: High Refresh Gaming Support",
       "Smart Features: Voice Control",
     ],
-
     [
       "Display: 4K HDR OLED",
       "Processor: Sony XR Processor",
@@ -670,7 +689,6 @@ function ProductDetail() {
       "Gaming: HDMI 2.1 Gaming Support",
       "Resolution: 4K Ultra HD",
     ],
-
     [
       "Bluetooth: Bluetooth 5.3",
       "Audio: Powerful Stereo Sound",
@@ -683,7 +701,6 @@ function ProductDetail() {
       "Controls: Physical Audio Controls",
       "Use: Indoor and Outdoor Audio",
     ],
-
     [
       "Audio: 5.1 Channel Surround Sound",
       "Subwoofer: Powerful Subwoofer",
@@ -696,7 +713,6 @@ function ProductDetail() {
       "Mode: Cinema Sound",
       "Use: Home Entertainment",
     ],
-
     [
       "Noise Cancellation: Active Noise Cancellation",
       "Bluetooth: Bluetooth 5.3",
@@ -709,7 +725,6 @@ function ProductDetail() {
       "Connection: Wireless",
       "Use: Music, Calls and Entertainment",
     ],
-
     [
       "Noise Cancellation: Active Noise Cancellation",
       "Bluetooth: Bluetooth 5.3",
@@ -722,7 +737,6 @@ function ProductDetail() {
       "Connection: True Wireless",
       "Use: Music, Calls and Gaming",
     ],
-
     [
       "Display: AMOLED Touch Display",
       "Health: Heart Rate Monitoring",
@@ -735,7 +749,6 @@ function ProductDetail() {
       "Controls: Touchscreen",
       "Features: Smart Notifications",
     ],
-
     [
       "Display: Color AMOLED",
       "Health: Heart Rate Monitoring",
@@ -748,7 +761,6 @@ function ProductDetail() {
       "Controls: Touchscreen",
       "Features: Activity Notifications",
     ],
-
     [
       "Sensor: High Resolution Image Sensor",
       "Zoom: Optical Zoom",
@@ -761,7 +773,6 @@ function ProductDetail() {
       "Storage: SD Memory Card Support",
       "Use: Photography and Video",
     ],
-
     [
       "Sensor: APS-C Image Sensor",
       "Resolution: 24MP",
@@ -774,7 +785,6 @@ function ProductDetail() {
       "Storage: SD Memory Card Support",
       "Use: Professional Photography",
     ],
-
     [
       "Sensor: Full-Frame Image Sensor",
       "Resolution: 24MP",
@@ -787,7 +797,6 @@ function ProductDetail() {
       "Storage: Memory Card Support",
       "Use: Photography and Video",
     ],
-
     [
       "Battery Capacity: 20000mAh",
       "Charging: Fast Charging Support",
@@ -800,7 +809,6 @@ function ProductDetail() {
       "Design: Compact Portable Design",
       "Compatibility: Smartphones and USB Devices",
     ],
-
     [
       "Charging: Fast Charging Technology",
       "Port: USB-C",
@@ -813,7 +821,6 @@ function ProductDetail() {
       "Input: AC Power",
       "Use: Smartphones, Tablets and Accessories",
     ],
-
     [
       "Connector: USB Type-C",
       "Charging: Fast Charging Support",
@@ -826,7 +833,6 @@ function ProductDetail() {
       "Use: Charging and Data Transfer",
       "Port Type: USB Type-C",
     ],
-
     [
       "Technology: Qi Wireless Charging",
       "Charging: Fast Wireless Charging",
@@ -839,7 +845,6 @@ function ProductDetail() {
       "Connection: Wireless",
       "Use: Smartphones and Compatible Devices",
     ],
-
     [
       "Display: 10.9-inch Touch Display",
       "Processor: Octa-Core Processor",
@@ -852,7 +857,6 @@ function ProductDetail() {
       "Operating System: Android",
       "Use: Study, Work and Entertainment",
     ],
-
     [
       "Display: 11-inch AMOLED",
       "Processor: Octa-Core Processor",
@@ -865,7 +869,6 @@ function ProductDetail() {
       "Port: USB-C",
       "Use: Study, Work and Entertainment",
     ],
-
     [
       "Display: 11-inch Liquid Retina",
       "Chip: Apple M3",
@@ -878,7 +881,6 @@ function ProductDetail() {
       "Operating System: iPadOS",
       "Use: Study, Work and Creativity",
     ],
-
     [
       "Display: 13-inch Ultra Retina XDR",
       "Chip: Apple M4",
@@ -946,13 +948,13 @@ function ProductDetail() {
   useEffect(() => {
     setSelectedImage(product?.imageURL);
     setQuantity(1);
+    setAddedToCart(false);
   }, [product?.imageURL]);
 
   if (!product) {
     return (
       <main className="flex min-h-screen items-center justify-center bg-gray-100 px-3 sm:px-4">
         <div className="w-full max-w-md rounded-xl bg-white p-6 text-center shadow-lg transition-all duration-500 hover:shadow-xl sm:p-10">
-
           <h1 className="text-2xl font-black text-gray-800 sm:text-3xl">
             Product Not Found
           </h1>
@@ -967,7 +969,6 @@ function ProductDetail() {
           >
             Back to Products
           </NavLink>
-
         </div>
       </main>
     );
@@ -975,9 +976,7 @@ function ProductDetail() {
 
   return (
     <main className="min-h-screen bg-gray-100">
-
       <section className="mx-auto max-w-7xl px-3 py-6 sm:px-4 sm:py-8">
-
         <div
           className={`grid gap-5 transition-all duration-700 ease-out sm:gap-6 lg:grid-cols-2 ${
             visible
@@ -985,21 +984,16 @@ function ProductDetail() {
               : "translate-y-6 opacity-0"
           }`}
         >
-
           <div className="rounded-xl bg-white p-3 shadow-sm transition-all duration-500 hover:shadow-md sm:p-5">
-
             <div className="flex h-[300px] items-center justify-center overflow-hidden rounded-lg bg-gray-50 sm:h-[380px] md:h-[430px]">
-
               <img
                 src={selectedImage}
                 alt={product.name}
                 className="h-full w-full object-contain p-5 transition-all duration-500 ease-out hover:scale-105 sm:p-8"
               />
-
             </div>
 
             <div className="mt-4 grid grid-cols-1 gap-3">
-
               {product.images.map((image, index) => (
                 <button
                   key={index}
@@ -1010,18 +1004,14 @@ function ProductDetail() {
                       : "border-gray-200 hover:border-orange-300"
                   }`}
                 >
-
                   <img
                     src={image}
                     alt={product.name}
                     className="h-full w-full object-contain p-2 transition-transform duration-300 hover:scale-105"
                   />
-
                 </button>
               ))}
-
             </div>
-
           </div>
 
           <div
@@ -1030,7 +1020,6 @@ function ProductDetail() {
               transitionDelay: "100ms",
             }}
           >
-
             <p className="text-sm font-semibold text-orange-500">
               {product.category}
             </p>
@@ -1040,7 +1029,6 @@ function ProductDetail() {
             </h1>
 
             <div className="mt-4 flex flex-wrap items-center gap-3 sm:gap-4">
-
               <span className="text-yellow-500">
                 ★ {product.rating}
               </span>
@@ -1052,19 +1040,15 @@ function ProductDetail() {
               <span className="text-sm font-semibold text-green-600">
                 {product.stock}
               </span>
-
             </div>
 
             <div className="mt-5 rounded-lg bg-orange-50 p-4 transition-all duration-300 hover:bg-orange-100 sm:mt-6 sm:p-5">
-
               <span className="text-2xl font-black text-orange-500 sm:text-3xl">
                 Rs. {product.price.toLocaleString()}
               </span>
-
             </div>
 
             <div className="mt-6 space-y-3 border-y border-gray-100 py-5">
-
               <div className="flex items-start justify-between gap-4">
                 <span className="text-sm text-gray-500">
                   Brand
@@ -1116,17 +1100,14 @@ function ProductDetail() {
                   {product.delivery}
                 </span>
               </div>
-
             </div>
 
             <div className="mt-6">
-
               <p className="mb-3 text-sm font-bold text-gray-700">
                 Quantity
               </p>
 
               <div className="flex items-center">
-
                 <button
                   onClick={() =>
                     setQuantity((q) =>
@@ -1150,39 +1131,35 @@ function ProductDetail() {
                 >
                   +
                 </button>
-
               </div>
-
             </div>
 
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
+              <button
+                type="button"
+                onClick={() => addToCart(false)}
+                className={`rounded-lg border-2 py-3 font-bold transition-all duration-300 active:translate-y-0 ${
+                  addedToCart
+                    ? "border-green-500 bg-green-500 text-white hover:bg-green-600 hover:shadow-lg"
+                    : "border-orange-500 text-orange-500 hover:-translate-y-0.5 hover:bg-orange-50 hover:shadow-sm"
+                }`}
+              >
+                {addedToCart ? "Added to Cart" : "Add to Cart"}
+              </button>
 
-  <button
-    type="button"
-    onClick={() => addToCart(false)}
-    className="rounded-lg border-2 border-orange-500 py-3 font-bold text-orange-500 transition-all duration-300 hover:-translate-y-0.5 hover:bg-orange-50 hover:shadow-sm active:translate-y-0"
-  >
-    Add to Cart
-  </button>
-
-  <button
-    type="button"
-    onClick={() => addToCart(true)}
-    className="rounded-lg bg-orange-500 py-3 font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-orange-600 hover:shadow-lg active:translate-y-0"
-  >
-    Buy Now
-  </button>
-
-</div>
-
+              <button
+                type="button"
+                onClick={() => addToCart(true)}
+                className="rounded-lg bg-orange-500 py-3 font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-orange-600 hover:shadow-lg active:translate-y-0"
+              >
+                Buy Now
+              </button>
+            </div>
           </div>
-
         </div>
-
       </section>
 
       <section className="mx-auto max-w-7xl px-3 pb-6 sm:px-4 sm:pb-8">
-
         <div
           className={`rounded-xl bg-white p-4 shadow-sm transition-all duration-700 ease-out hover:shadow-md sm:p-6 ${
             visible
@@ -1193,7 +1170,6 @@ function ProductDetail() {
             transitionDelay: "150ms",
           }}
         >
-
           <h2 className="text-lg font-black text-gray-800 sm:text-xl">
             Product Description
           </h2>
@@ -1201,13 +1177,10 @@ function ProductDetail() {
           <p className="mt-4 text-sm leading-6 text-gray-600 sm:leading-7">
             {product.description}
           </p>
-
         </div>
-
       </section>
 
       <section className="mx-auto max-w-7xl px-3 pb-6 sm:px-4 sm:pb-8">
-
         <div
           className={`rounded-xl bg-white p-4 shadow-sm transition-all duration-700 ease-out hover:shadow-md sm:p-6 ${
             visible
@@ -1218,13 +1191,11 @@ function ProductDetail() {
             transitionDelay: "250ms",
           }}
         >
-
           <h2 className="text-lg font-black text-gray-800 sm:text-xl">
             Specifications
           </h2>
 
           <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-
             {product.specifications.map(
               (specification, index) => (
                 <div
@@ -1235,15 +1206,11 @@ function ProductDetail() {
                 </div>
               )
             )}
-
           </div>
-
         </div>
-
       </section>
 
       <section className="mx-auto max-w-7xl px-3 pb-8 sm:px-4 sm:pb-10">
-
         <div
           className={`rounded-xl bg-white p-4 shadow-sm transition-all duration-700 ease-out hover:shadow-md sm:p-6 ${
             visible
@@ -1254,15 +1221,12 @@ function ProductDetail() {
             transitionDelay: "350ms",
           }}
         >
-
           <h2 className="text-lg font-black text-gray-800 sm:text-xl">
             Seller Information
           </h2>
 
           <div className="mt-4 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-
             <div>
-
               <p className="font-bold text-gray-800">
                 {product.seller}
               </p>
@@ -1270,19 +1234,14 @@ function ProductDetail() {
               <p className="mt-1 text-sm text-gray-500">
                 Trusted Hassan Tech Store Seller
               </p>
-
             </div>
 
             <span className="rounded-full bg-green-100 px-4 py-2 text-sm font-semibold text-green-600 transition-all duration-300 hover:scale-105">
               Verified Seller
             </span>
-
           </div>
-
         </div>
-
       </section>
-
     </main>
   );
 }

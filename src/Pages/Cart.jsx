@@ -77,6 +77,15 @@ function Cart() {
     window.dispatchEvent(new Event("cartUpdated"));
   };
 
+  // CLEAR COMPLETE CART
+  const clearCart = () => {
+    setCart([]);
+
+    localStorage.removeItem("hassanTechCart");
+
+    window.dispatchEvent(new Event("cartUpdated"));
+  };
+
   const subtotal = cart.reduce(
     (total, item) =>
       total + item.price * item.quantity,
@@ -121,6 +130,18 @@ function Cart() {
             )}
 
           </div>
+
+          {/* CLEAR CART BUTTON */}
+
+          {cart.length > 0 && (
+            <button
+              type="button"
+              onClick={clearCart}
+              className="rounded-full border-2 border-red-500 px-4 py-2 text-xs font-bold text-red-500 transition-all duration-300 hover:-translate-y-0.5 hover:bg-red-500 hover:text-white hover:shadow-md sm:px-5 sm:py-2.5 sm:text-sm"
+            >
+              Clear Cart
+            </button>
+          )}
 
         </div>
 

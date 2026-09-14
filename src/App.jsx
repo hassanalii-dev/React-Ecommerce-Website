@@ -123,6 +123,55 @@ function App() {
     },
   ];
 
+  const addToCart = (product) => {
+    try {
+      const storedCart = localStorage.getItem("hassanTechCart");
+
+      let cart = [];
+
+      try {
+        cart = storedCart ? JSON.parse(storedCart) : [];
+      } catch {
+        cart = [];
+      }
+
+      if (!Array.isArray(cart)) {
+        cart = [];
+      }
+
+      const productPrice =
+        typeof product.price === "string"
+          ? Number(product.price.replace(/,/g, ""))
+          : Number(product.price);
+
+      const existingProductIndex = cart.findIndex(
+        (item) => Number(item.id) === Number(product.id)
+      );
+
+      if (existingProductIndex !== -1) {
+        cart[existingProductIndex] = {
+          ...cart[existingProductIndex],
+          quantity:
+            Number(cart[existingProductIndex].quantity || 1) + 1,
+        };
+      } else {
+        cart.push({
+          id: product.id,
+          name: product.name,
+          price: productPrice,
+          image: product.image,
+          imageURL: product.image,
+          quantity: 1,
+        });
+      }
+
+      localStorage.setItem("hassanTechCart", JSON.stringify(cart));
+      window.dispatchEvent(new Event("cartUpdated"));
+    } catch (error) {
+      console.error("Add to cart error:", error);
+    }
+  };
+
   const heroImages = trendingProducts.map((product) => product.image);
 
   const carouselImages = [
@@ -143,9 +192,11 @@ function App() {
     if (!isTransitioning) return;
 
     setDirection("next");
+
     setCurrentSlide((prev) =>
       prev === heroImages.length - 1 ? 0 : prev + 1
     );
+
     setCarouselIndex((prev) => prev + 1);
   };
 
@@ -153,9 +204,11 @@ function App() {
     if (!isTransitioning) return;
 
     setDirection("prev");
+
     setCurrentSlide((prev) =>
       prev === 0 ? heroImages.length - 1 : prev - 1
     );
+
     setCarouselIndex((prev) => prev - 1);
   };
 
@@ -193,9 +246,9 @@ function App() {
 
   return (
     <main className="min-h-screen overflow-x-hidden bg-gray-100">
-      {/* HERO */}
 
       <section className="relative overflow-hidden bg-gradient-to-r from-orange-500 via-orange-500 to-orange-400">
+
         <div className="absolute -right-20 -top-20 h-60 w-60 rounded-full bg-white/10 blur-3xl sm:h-80 sm:w-80" />
 
         <div className="absolute -bottom-32 left-1/3 h-60 w-60 rounded-full bg-yellow-300/10 blur-3xl sm:h-72 sm:w-72" />
@@ -208,6 +261,7 @@ function App() {
           }`}
         >
           <div className="w-full max-w-2xl text-center md:text-left">
+
             <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-orange-100 sm:text-sm sm:tracking-[0.25em]">
               Welcome to Hassan Tech Store
             </p>
@@ -220,10 +274,12 @@ function App() {
             </h1>
 
             <p className="mx-auto mt-5 max-w-xl text-sm leading-6 text-orange-50 sm:leading-7 sm:text-base md:mx-0">
-              Discover the latest technology, premium electronics, gaming products and much more at amazing prices.
+              Discover the latest technology, premium electronics,
+              gaming products and much more at amazing prices.
             </p>
 
             <div className="mt-6 flex flex-wrap justify-center gap-3 sm:mt-7 md:justify-start">
+
               <NavLink
                 to="/products"
                 className="rounded-full bg-white px-5 py-3 text-xs font-bold text-orange-600 shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-orange-50 hover:shadow-xl active:translate-y-0 sm:px-7 sm:text-sm"
@@ -237,19 +293,19 @@ function App() {
               >
                 Explore Products
               </NavLink>
+
             </div>
           </div>
 
-          {/* HERO CAROUSEL */}
-
           <div className="w-full max-w-sm md:max-w-lg">
+
             <div className="relative">
+
               <div className="absolute -inset-2 rounded-[2rem] bg-white/20 blur-xl" />
 
               <div className="relative overflow-hidden rounded-[1.5rem] border border-white/30 bg-white/10 p-1.5 shadow-2xl backdrop-blur-sm sm:rounded-[2rem] sm:p-2">
-                <div className="relative h-[230px] overflow-hidden rounded-[1.2rem] bg-white sm:h-[330px] sm:rounded-[1.5rem] md:h-[350px]">
 
-                  {/* CAROUSEL TRACK */}
+                <div className="relative h-[230px] overflow-hidden rounded-[1.2rem] bg-white sm:h-[330px] sm:rounded-[1.5rem] md:h-[350px]">
 
                   <div
                     onTransitionEnd={handleSlideEnd}
@@ -276,35 +332,30 @@ function App() {
                     ))}
                   </div>
 
-                  {/* LEFT ARROW */}
+                  <button
+                    type="button"
+                    onClick={previousSlide}
+                    aria-label="Previous image"
+                    className="absolute left-1 top-1/2 z-30 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/30 text-2xl font-light leading-none text-white shadow-lg backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-black/50 active:scale-95 sm:left-1"
+                  >
+                    <span className="flex h-full w-full items-center justify-center text-[25px] font-light leading-none -translate-y-[4px]">
+  ‹
+</span>
+                  </button>
 
                   <button
-  type="button"
-  onClick={previousSlide}
-  aria-label="Previous image"
-  className="absolute left-1 top-1/2 z-30 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/30 text-2xl font-light leading-none text-white shadow-lg backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-black/50 active:scale-95 sm:left-1"
->
-  <span className="flex h-full w-full items-center justify-center pb-1">
-    ‹
-  </span>
-</button>
-
-{/* RIGHT ARROW */}
-
-<button
-  type="button"
-  onClick={nextSlide}
-  aria-label="Next image"
-  className="absolute right-1 top-1/2 z-30 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/30 text-2xl font-light leading-none text-white shadow-lg backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-black/50 active:scale-95 sm:right-1"
->
-  <span className="flex h-full w-full items-center justify-center pb-1">
-    ›
-  </span>
-</button>
-
-                  {/* SLIDER DOTS */}
+                    type="button"
+                    onClick={nextSlide}
+                    aria-label="Next image"
+                    className="absolute right-1 top-1/2 z-30 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/30 text-2xl font-light leading-none text-white shadow-lg backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-black/50 active:scale-95 sm:right-1"
+                  >
+                    <span className="flex h-full w-full items-center justify-center text-[25px] font-light leading-none -translate-y-[4px]">
+                      ›
+                    </span>
+                  </button>
 
                   <div className="absolute bottom-2 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1 rounded-full border border-white/20 bg-black/25 px-2 py-1 backdrop-blur-md sm:bottom-0">
+
                     {heroImages.map((_, index) => (
                       <button
                         key={index}
@@ -318,7 +369,9 @@ function App() {
                         }`}
                       />
                     ))}
+
                   </div>
+
                 </div>
               </div>
             </div>
@@ -326,9 +379,8 @@ function App() {
         </div>
       </section>
 
-      {/* CATEGORIES */}
-
       <section className="mx-auto max-w-7xl px-3 py-7 sm:px-4 sm:py-8">
+
         <div
           className={`mb-5 flex items-end justify-between gap-3 transition-all duration-700 ${
             visible
@@ -337,6 +389,7 @@ function App() {
           }`}
         >
           <div className="min-w-0">
+
             <p className="text-xs font-bold uppercase tracking-widest text-orange-500">
               Explore
             </p>
@@ -344,6 +397,7 @@ function App() {
             <h2 className="mt-1 text-xl font-black text-gray-800 sm:text-2xl">
               Categories
             </h2>
+
           </div>
 
           <NavLink
@@ -352,9 +406,11 @@ function App() {
           >
             View All
           </NavLink>
+
         </div>
 
         <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-4 sm:gap-4 md:grid-cols-6">
+
           {categories.map((category, index) => (
             <NavLink
               key={category.name}
@@ -368,24 +424,28 @@ function App() {
                   : "translate-y-5 opacity-0"
               }`}
             >
+
               <div className="mx-auto flex h-16 w-16 items-center justify-center overflow-hidden rounded-lg bg-gray-50 sm:h-24 sm:w-24 sm:rounded-xl">
+
                 <img
                   src={category.image}
                   alt={category.name}
                   className="h-full w-full object-cover transition-all duration-500 group-hover:scale-110"
                 />
+
               </div>
 
               <p className="mt-2 truncate text-[11px] font-bold text-gray-700 sm:mt-3 sm:text-sm">
                 {category.name}
               </p>
+
             </NavLink>
           ))}
+
         </div>
 
-        {/* TRENDING */}
-
         <div className="mt-8 sm:mt-10">
+
           <div
             className={`mb-5 flex items-center justify-between gap-3 transition-all duration-700 ${
               visible
@@ -393,7 +453,9 @@ function App() {
                 : "translate-y-5 opacity-0"
             }`}
           >
+
             <div className="min-w-0">
+
               <p className="text-xs font-bold uppercase tracking-widest text-orange-500">
                 Featured
               </p>
@@ -401,6 +463,7 @@ function App() {
               <h2 className="mt-1 text-xl font-black text-gray-800 sm:text-2xl">
                 Trending Now
               </h2>
+
             </div>
 
             <NavLink
@@ -409,9 +472,11 @@ function App() {
             >
               View All
             </NavLink>
+
           </div>
 
           <div className="flex gap-3 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-4">
+
             {trendingProducts.map((product, index) => (
               <div
                 key={product.id}
@@ -424,15 +489,19 @@ function App() {
                     : "translate-y-5 opacity-0"
                 }`}
               >
+
                 <div className="flex h-40 items-center justify-center overflow-hidden bg-gray-50 p-4 sm:h-48 sm:p-5">
+
                   <img
                     src={product.image}
                     alt={product.name}
                     className="h-full w-full object-contain transition-all duration-500 group-hover:scale-110"
                   />
+
                 </div>
 
                 <div className="p-3 sm:p-4">
+
                   <h3 className="line-clamp-2 min-h-10 text-xs font-semibold text-gray-700 sm:text-sm">
                     {product.name}
                   </h3>
@@ -445,23 +514,33 @@ function App() {
                     ★ {product.rating}
                   </p>
 
+                  <button
+                    type="button"
+                    onClick={() => addToCart(product)}
+                    className="mt-3 block w-full rounded-full border border-orange-500 py-2.5 text-center text-xs font-bold text-orange-500 transition-all duration-300 hover:-translate-y-0.5 hover:bg-orange-50 hover:shadow-md active:translate-y-0"
+                  >
+                    Add to Cart
+                  </button>
+
                   <NavLink
                     to={`/products/${product.id}`}
-                    className="mt-3 block rounded-full bg-orange-500 py-2 text-center text-xs font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-orange-600 hover:shadow-md"
+                    className="mt-2 block w-full rounded-full bg-orange-500 py-2.5 text-center text-xs font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-orange-600 hover:shadow-md active:translate-y-0"
                   >
                     View Details
                   </NavLink>
+
                 </div>
               </div>
             ))}
+
           </div>
         </div>
       </section>
 
-      {/* POPULAR */}
-
       <section className="bg-white py-8 sm:py-10">
+
         <div className="mx-auto max-w-7xl px-3 sm:px-4">
+
           <div
             className={`mb-5 flex items-center justify-between gap-3 transition-all duration-700 sm:mb-6 ${
               visible
@@ -469,7 +548,9 @@ function App() {
                 : "translate-y-5 opacity-0"
             }`}
           >
+
             <div className="min-w-0">
+
               <p className="text-xs font-bold uppercase tracking-widest text-orange-500">
                 Featured Collection
               </p>
@@ -477,6 +558,7 @@ function App() {
               <h2 className="mt-1 text-xl font-black text-gray-800 sm:text-2xl">
                 Popular Products
               </h2>
+
             </div>
 
             <NavLink
@@ -485,9 +567,11 @@ function App() {
             >
               View All
             </NavLink>
+
           </div>
 
           <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
+
             {popularProducts.map((product, index) => (
               <div
                 key={product.id}
@@ -500,15 +584,19 @@ function App() {
                     : "translate-y-5 opacity-0"
                 }`}
               >
+
                 <div className="flex h-32 items-center justify-center overflow-hidden rounded-t-xl bg-white p-3 sm:h-40 sm:rounded-t-2xl sm:p-4">
+
                   <img
                     src={product.image}
                     alt={product.name}
                     className="h-full w-full object-contain transition-all duration-500 group-hover:scale-110"
                   />
+
                 </div>
 
                 <div className="p-2.5 sm:p-3">
+
                   <h3 className="line-clamp-2 min-h-9 text-[11px] font-semibold text-gray-700 sm:min-h-10 sm:text-xs">
                     {product.name}
                   </h3>
@@ -521,23 +609,33 @@ function App() {
                     ★ {product.rating}
                   </p>
 
+                  <button
+                    type="button"
+                    onClick={() => addToCart(product)}
+                    className="mt-3 block w-full rounded-full border border-orange-500 py-2.5 text-center text-[11px] font-bold text-orange-500 transition-all duration-300 hover:-translate-y-0.5 hover:bg-orange-50 hover:shadow-md active:translate-y-0 sm:text-xs"
+                  >
+                    Add to Cart
+                  </button>
+
                   <NavLink
                     to={`/products/${product.id}`}
-                    className="mt-3 block rounded-full bg-orange-500 py-2 text-center text-[11px] font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-orange-600 sm:text-xs"
+                    className="mt-2 block w-full rounded-full bg-orange-500 py-2.5 text-center text-[11px] font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-orange-600 hover:shadow-md active:translate-y-0 sm:text-xs"
                   >
                     View Details
                   </NavLink>
+
                 </div>
               </div>
             ))}
+
           </div>
         </div>
       </section>
 
-      {/* WHY SHOP WITH US */}
-
       <section className="mx-auto max-w-7xl px-3 py-8 sm:px-4 sm:py-10">
+
         <div className="mb-5 text-center sm:mb-6">
+
           <p className="text-xs font-bold uppercase tracking-widest text-orange-500">
             Shop With Confidence
           </p>
@@ -545,9 +643,11 @@ function App() {
           <h2 className="mt-2 text-xl font-black text-gray-800 sm:text-2xl">
             Why Choose Hassan Tech Store?
           </h2>
+
         </div>
 
         <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 md:grid-cols-4">
+
           {[
             {
               symbol: "✓",
@@ -581,6 +681,7 @@ function App() {
                   : "translate-y-5 opacity-0"
               }`}
             >
+
               <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-orange-100 text-lg text-orange-500 transition-all duration-300 hover:scale-110 sm:h-12 sm:w-12 sm:text-xl">
                 {item.symbol}
               </div>
@@ -592,14 +693,15 @@ function App() {
               <p className="mt-2 text-xs leading-5 text-gray-500">
                 {item.text}
               </p>
+
             </div>
           ))}
+
         </div>
       </section>
 
-      {/* EXPLORE MORE */}
-
       <section className="mx-auto max-w-7xl px-3 pb-8 sm:px-4 sm:pb-12">
+
         <div
           className={`rounded-xl bg-white px-4 py-8 text-center shadow-sm transition-all duration-700 hover:shadow-md sm:rounded-2xl sm:px-6 sm:py-10 ${
             visible
@@ -607,6 +709,7 @@ function App() {
               : "translate-y-5 opacity-0"
           }`}
         >
+
           <p className="text-xs font-bold uppercase tracking-widest text-orange-500 sm:text-sm">
             Hassan Tech Store
           </p>
@@ -626,8 +729,10 @@ function App() {
           >
             Explore Products
           </NavLink>
+
         </div>
       </section>
+
     </main>
   );
 }
