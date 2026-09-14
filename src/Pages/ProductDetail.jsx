@@ -62,856 +62,525 @@ function ProductDetail() {
     }
   };
 
-  const productNames = [
-    "Samsung Galaxy S25 Ultra",
-    "iPhone 17 Pro Max",
-    "Google Pixel 10 Pro",
-    "OnePlus 13",
-    "Xiaomi 15 Ultra",
-    "Oppo Find X8 Pro",
-    "Vivo X200 Pro",
-    "Realme GT 7 Pro",
-    "Gaming Laptop",
-    "HP EliteBook Laptop",
-    "Dell Inspiron Laptop",
-    "Lenovo ThinkPad Laptop",
-    "ASUS ROG Gaming Laptop",
-    "Acer Nitro Gaming Laptop",
-    "MacBook Air M4",
-    "MacBook Pro M4",
-    "RTX 5070 Graphics Card",
-    "RTX 5080 Graphics Card",
-    "AMD Radeon RX 9070",
-    "Gaming PC",
-    "Mechanical Gaming Keyboard",
-    "RGB Gaming Mouse",
-    "Wireless Gaming Headset",
-    "Gaming Controller",
-    "4K Smart LED TV",
-    "Samsung Smart TV",
-    "LG OLED TV",
-    "Sony Bravia TV",
-    "Bluetooth Speaker",
-    "Home Theater System",
-    "Wireless Headphones",
-    "Premium Wireless Earbuds",
-    "Smart Watch",
-    "Fitness Smart Band",
-    "Digital Camera",
-    "DSLR Camera",
-    "Mirrorless Camera",
-    "Power Bank 20000mAh",
-    "Fast Charger",
-    "USB Type-C Cable",
-    "Wireless Charger",
-    "Tablet",
-    "Android Tablet",
-    "iPad Air",
-    "iPad Pro",
+  // Sirf finalized 25 products — Products.jsx ke sath order/IDs match karte hain
+  const productData = [
+    {
+      name: "Samsung Galaxy S25 Ultra",
+      price: 329999,
+      image: "/image.png",
+      brand: "Samsung",
+      color: "Dark Gray",
+      storage: "256GB",
+      specifications: [
+        "Display: 6.9-inch Dynamic AMOLED 2X",
+        "Processor: Snapdragon 8 Elite",
+        "RAM: 12GB",
+        "Storage: 256GB",
+        "Camera: 200MP Main Camera",
+        "Battery: 5000mAh",
+        "Connectivity: 5G, Wi-Fi 7, Bluetooth",
+        "Security: Ultrasonic Fingerprint + Face Recognition",
+        "Refresh Rate: 120Hz",
+        "S Pen: Supported",
+      ],
+    },
+    {
+      name: "iPhone 17 Pro Max",
+      price: 499999,
+      image: "/image copy.png",
+      brand: "Apple",
+      color: "Orange",
+      storage: "512GB",
+      specifications: [
+        "Display: 6.9-inch Super Retina XDR",
+        "Chip: Apple A19 Pro",
+        "RAM: 12GB",
+        "Storage: 512GB",
+        "Camera: 48MP Triple Camera System",
+        "Battery: All-Day Battery",
+        "Connectivity: 5G, Wi-Fi, Bluetooth",
+        "Security: Face ID",
+        "Refresh Rate: 120Hz ProMotion",
+        "Operating System: iOS",
+      ],
+    },
+    {
+      name: "Google Pixel 10 Pro",
+      price: 299999,
+      image: "/image copy 4.png",
+      brand: "Google",
+      color: "Black",
+      storage: "256GB",
+      specifications: [
+        "Display: 6.3-inch OLED",
+        "Processor: Google Tensor",
+        "RAM: 12GB",
+        "Storage: 256GB",
+        "Camera: 50MP Main Camera",
+        "Battery: High-Capacity Battery",
+        "Connectivity: 5G, Wi-Fi, Bluetooth",
+        "Security: Face Unlock + Fingerprint",
+        "Refresh Rate: 120Hz",
+        "Operating System: Android",
+      ],
+    },
+    {
+      name: "OnePlus 13",
+      price: 229999,
+      image: "/image copy 5.png",
+      brand: "OnePlus",
+      color: "Black",
+      storage: "256GB",
+      specifications: [
+        "Display: 6.82-inch AMOLED",
+        "Processor: Snapdragon 8 Elite",
+        "RAM: 12GB",
+        "Storage: 256GB",
+        "Camera: 50MP Triple Camera",
+        "Battery: 6000mAh",
+        "Charging: 100W Fast Charging",
+        "Connectivity: 5G, Wi-Fi, Bluetooth",
+        "Security: In-Display Fingerprint",
+        "Refresh Rate: 120Hz",
+      ],
+    },
+    {
+      name: "Gaming Laptop",
+      price: 249999,
+      image: "/image copy 8.png",
+      brand: "Various Brands",
+      color: "Black",
+      storage: "512GB",
+      specifications: [
+        "Display: 15.6-inch Full HD",
+        "Processor: Intel Core i7",
+        "RAM: 16GB",
+        "Storage: 512GB SSD",
+        "Graphics: NVIDIA GeForce RTX",
+        "Refresh Rate: 144Hz",
+        "Keyboard: RGB Gaming Keyboard",
+        "Operating System: Windows 11",
+        "Connectivity: Wi-Fi 6, Bluetooth",
+        "Cooling: Dual Fan Cooling",
+      ],
+    },
+    {
+      name: "HP EliteBook Laptop",
+      price: 189999,
+      image: "/image copy 12.png",
+      brand: "HP",
+      color: "Silver",
+      storage: "512GB",
+      specifications: [
+        "Display: 14-inch Full HD",
+        "Processor: Intel Core i7",
+        "RAM: 16GB",
+        "Storage: 512GB SSD",
+        "Graphics: Intel Integrated Graphics",
+        "Keyboard: Backlit Keyboard",
+        "Camera: HD Webcam",
+        "Operating System: Windows 11 Pro",
+        "Connectivity: Wi-Fi 6, Bluetooth",
+        "Security: Fingerprint Reader",
+      ],
+    },
+    {
+      name: "Dell Inspiron Laptop",
+      price: 169999,
+      image: "/image copy 13.png",
+      brand: "Dell",
+      color: "Black",
+      storage: "512GB",
+      specifications: [
+        "Display: 15.6-inch Full HD",
+        "Processor: Intel Core i5",
+        "RAM: 16GB",
+        "Storage: 512GB SSD",
+        "Graphics: Intel Iris Graphics",
+        "Camera: HD Webcam",
+        "Keyboard: Full-Size Keyboard",
+        "Operating System: Windows 11",
+        "Connectivity: Wi-Fi 6, Bluetooth",
+        "Audio: Stereo Speakers",
+      ],
+    },
+    {
+      name: "ASUS ROG Gaming Laptop",
+      price: 399999,
+      image: "/image copy 15.png",
+      brand: "ASUS",
+      color: "Black",
+      storage: "1TB",
+      specifications: [
+        "Display: 16-inch QHD",
+        "Processor: Intel Core i9",
+        "RAM: 32GB",
+        "Storage: 1TB SSD",
+        "Graphics: NVIDIA GeForce RTX",
+        "Refresh Rate: 240Hz",
+        "Keyboard: RGB Gaming Keyboard",
+        "Cooling: Advanced Cooling System",
+        "Operating System: Windows 11",
+        "Connectivity: Wi-Fi 6E, Bluetooth",
+      ],
+    },
+    {
+      name: "Wireless Gaming Headset",
+      price: 12999,
+      image: "/image copy 22.png",
+      brand: "Various Brands",
+      color: "Black",
+      storage: null,
+      specifications: [
+        "Connection: 2.4GHz Wireless",
+        "Audio: Surround Sound",
+        "Microphone: Noise-Cancelling Microphone",
+        "Drivers: 40mm Audio Drivers",
+        "Battery: Long Battery Life",
+        "Headband: Adjustable Headband",
+        "Latency: Low-Latency Audio",
+        "Charging: USB-C",
+        "Controls: On-Headset Controls",
+        "Use: Gaming and Multimedia",
+      ],
+    },
+    {
+      name: "Wireless Headphones",
+      price: 9999,
+      image: "/image copy 35.png",
+      brand: "Various Brands",
+      color: "Black",
+      storage: null,
+      specifications: [
+        "Noise Cancellation: Active Noise Cancellation",
+        "Bluetooth: Bluetooth 5.3",
+        "Audio: High Quality Audio",
+        "Drivers: 40mm Drivers",
+        "Battery: Long Battery Life",
+        "Microphone: Built-in Microphone",
+        "Charging: USB-C",
+        "Cushions: Comfortable Ear Cushions",
+        "Connection: Wireless",
+        "Use: Music, Calls and Entertainment",
+      ],
+    },
+    {
+      name: "Premium Wireless Earbuds",
+      price: 7999,
+      image: "/image copy 31.png",
+      brand: "Various Brands",
+      color: "Black",
+      storage: null,
+      specifications: [
+        "Noise Cancellation: Active Noise Cancellation",
+        "Bluetooth: Bluetooth 5.3",
+        "Audio: Premium Sound Quality",
+        "Controls: Touch Controls",
+        "Case: Wireless Charging Case",
+        "Microphones: Multiple Microphones",
+        "Gaming: Low Latency Mode",
+        "Water Resistance: Supported",
+        "Connection: True Wireless",
+        "Use: Music, Calls and Gaming",
+      ],
+    },
+    {
+      name: "Smart Watch",
+      price: 12999,
+      image: "/image copy 32.png",
+      brand: "Various Brands",
+      color: "Black",
+      storage: null,
+      specifications: [
+        "Display: AMOLED Touch Display",
+        "Health: Heart Rate Monitoring",
+        "Health: Blood Oxygen Monitoring",
+        "Health: Sleep Tracking",
+        "Connectivity: Bluetooth",
+        "Sports: Multiple Sports Modes",
+        "Water Resistance: Supported",
+        "Battery: Long Battery Life",
+        "Controls: Touchscreen",
+        "Features: Smart Notifications",
+      ],
+    },
+    {
+      name: "Fitness Smart Band",
+      price: 6999,
+      image: "/image copy 37.png",
+      brand: "Various Brands",
+      color: "Black",
+      storage: null,
+      specifications: [
+        "Display: Color AMOLED",
+        "Health: Heart Rate Monitoring",
+        "Activity: Step Counter",
+        "Health: Sleep Tracking",
+        "Fitness: Workout Tracking",
+        "Water Resistance: Supported",
+        "Connectivity: Bluetooth",
+        "Battery: Long Battery Life",
+        "Controls: Touchscreen",
+        "Features: Activity Notifications",
+      ],
+    },
+    {
+      name: "DSLR Camera",
+      price: 149999,
+      image: "/image copy 38.png",
+      brand: "Various Brands",
+      color: "Black",
+      storage: null,
+      specifications: [
+        "Sensor: APS-C Image Sensor",
+        "Resolution: 24MP",
+        "Lens: Interchangeable Lens",
+        "Viewfinder: Optical Viewfinder",
+        "Video: Full HD / 4K Video",
+        "Focus: Autofocus System",
+        "Controls: Manual Controls",
+        "Flash: External Flash Support",
+        "Storage: SD Memory Card Support",
+        "Use: Professional Photography",
+      ],
+    },
+    {
+      name: "Mirrorless Camera",
+      price: 199999,
+      image: "/image copy 40.png",
+      brand: "Various Brands",
+      color: "Black",
+      storage: null,
+      specifications: [
+        "Sensor: Full-Frame Image Sensor",
+        "Resolution: 24MP",
+        "Lens: Interchangeable Lens",
+        "Viewfinder: Electronic Viewfinder",
+        "Video: 4K Video Recording",
+        "Focus: Fast Autofocus",
+        "Stabilization: Image Stabilization",
+        "Connectivity: Wi-Fi",
+        "Storage: Memory Card Support",
+        "Use: Photography and Video",
+      ],
+    },
+    {
+      name: "RTX 5070 Graphics Card",
+      price: 239999,
+      image: "/image copy 18.png",
+      brand: "NVIDIA",
+      color: "Black",
+      storage: null,
+      specifications: [
+        "Architecture: NVIDIA Blackwell",
+        "VRAM: 12GB GDDR7",
+        "Ray Tracing: Supported",
+        "Upscaling: DLSS 4",
+        "Interface: PCIe 5.0",
+        "AI Cores: NVIDIA Tensor Cores",
+        "Memory: High-Speed GDDR7",
+        "Cooling: Advanced GPU Cooling",
+        "Output: DisplayPort + HDMI",
+        "Use: Gaming and AI Workloads",
+      ],
+    },
+    {
+      name: "RTX 5080 Graphics Card",
+      price: 449999,
+      image: "/image copy 19.png",
+      brand: "NVIDIA",
+      color: "Black",
+      storage: null,
+      specifications: [
+        "Architecture: NVIDIA Blackwell",
+        "VRAM: 16GB GDDR7",
+        "Ray Tracing: Supported",
+        "Upscaling: DLSS 4",
+        "Interface: PCIe 5.0",
+        "AI Cores: NVIDIA Tensor Cores",
+        "Memory: High-Speed GDDR7",
+        "Cooling: Advanced GPU Cooling",
+        "Output: DisplayPort + HDMI",
+        "Use: High-End Gaming and AI",
+      ],
+    },
+    {
+      name: "Gaming PC",
+      price: 399999,
+      image: "/image copy 52.png",
+      brand: "Various Brands",
+      color: "Black",
+      storage: "1TB",
+      specifications: [
+        "Processor: Intel Core i7",
+        "RAM: 32GB",
+        "Storage: 1TB SSD",
+        "Graphics: NVIDIA GeForce RTX",
+        "Motherboard: High Performance Gaming Motherboard",
+        "Case: RGB Gaming Case",
+        "Cooling: Liquid Cooling",
+        "Operating System: Windows 11",
+        "Connectivity: Wi-Fi, Ethernet, Bluetooth",
+        "Use: Gaming and Heavy Workloads",
+      ],
+    },
+    {
+      name: "4K Smart LED TV",
+      price: 129999,
+      image: "/image copy 24.png",
+      brand: "Various Brands",
+      color: "Black",
+      storage: null,
+      specifications: [
+        "Display: LED Panel",
+        "Resolution: 4K Ultra HD",
+        "HDR: HDR Support",
+        "Smart Features: Smart TV Platform",
+        "HDMI: Multiple HDMI Ports",
+        "Connectivity: Wi-Fi",
+        "Audio: Built-in Stereo Speakers",
+        "USB: USB Media Support",
+        "Remote: Smart Remote Control",
+        "Use: Streaming and Entertainment",
+      ],
+    },
+    {
+      name: "LG OLED TV",
+      price: 249999,
+      image: "/image copy 27.png",
+      brand: "LG",
+      color: "Silver",
+      storage: null,
+      specifications: [
+        "Display: OLED Panel",
+        "Resolution: 4K Ultra HD",
+        "HDR: Dolby Vision + HDR",
+        "Audio: Dolby Atmos",
+        "Platform: webOS",
+        "Processor: AI Picture Processor",
+        "Connectivity: Wi-Fi, Bluetooth",
+        "HDMI: HDMI 2.1",
+        "Gaming: High Refresh Gaming Support",
+        "Smart Features: Voice Control",
+      ],
+    },
+    {
+      name: "Mechanical Gaming Keyboard",
+      price: 8999,
+      image: "/image copy 20.png",
+      brand: "Various Brands",
+      color: "Black",
+      storage: null,
+      specifications: [
+        "Switch Type: Mechanical Switches",
+        "Backlight: RGB Lighting",
+        "Layout: Full-Size",
+        "Anti-Ghosting: Supported",
+        "Key Rollover: N-Key Rollover",
+        "Connection: USB Wired",
+        "Controls: Dedicated Media Controls",
+        "Design: Gaming Design",
+        "Build: Durable Construction",
+        "Compatibility: Windows, macOS",
+      ],
+    },
+    {
+      name: "RGB Gaming Mouse",
+      price: 4999,
+      image: "/image copy 21.png",
+      brand: "Various Brands",
+      color: "Black",
+      storage: null,
+      specifications: [
+        "Sensor: High Precision Optical Sensor",
+        "Lighting: RGB Lighting",
+        "DPI: Adjustable DPI",
+        "Buttons: Programmable Buttons",
+        "Design: Ergonomic Gaming Design",
+        "Connection: USB Wired",
+        "Tracking: High-Speed Tracking",
+        "Response: Low-Latency Response",
+        "Grip: Comfortable Grip",
+        "Compatibility: Windows, macOS",
+      ],
+    },
+    {
+      name: "Gaming Controller",
+      price: 9999,
+      image: "/image copy 23.png",
+      brand: "Various Brands",
+      color: "Black",
+      storage: null,
+      specifications: [
+        "Connection: Wireless Connectivity",
+        "Controls: Dual Analog Sticks",
+        "Feedback: Vibration Feedback",
+        "Buttons: Responsive Buttons",
+        "Design: Ergonomic Design",
+        "Charging: USB-C",
+        "Latency: Low Latency",
+        "Compatibility: PC Compatible",
+        "Controls: Trigger Buttons",
+        "Use: Gaming",
+      ],
+    },
+    {
+      name: "Fast Charger",
+      price: 3999,
+      image: "/image copy 42.png",
+      brand: "Various Brands",
+      color: "Black",
+      storage: null,
+      specifications: [
+        "Charging: Fast Charging Technology",
+        "Port: USB-C",
+        "Power: High Power Output",
+        "Protection: Overcharge Protection",
+        "Protection: Overheat Protection",
+        "Safety: Short Circuit Protection",
+        "Design: Compact Design",
+        "Compatibility: Wide Device Compatibility",
+        "Input: AC Power",
+        "Use: Smartphones, Tablets and Accessories",
+      ],
+    },
+    {
+      name: "Wireless Charger",
+      price: 4999,
+      image: "/image copy 43.png",
+      brand: "Various Brands",
+      color: "Black",
+      storage: null,
+      specifications: [
+        "Technology: Qi Wireless Charging",
+        "Charging: Fast Wireless Charging",
+        "Indicator: LED Charging Indicator",
+        "Protection: Overheat Protection",
+        "Protection: Overcharge Protection",
+        "Design: Compact Design",
+        "Input: USB-C",
+        "Compatibility: Wide Device Compatibility",
+        "Connection: Wireless",
+        "Use: Smartphones and Compatible Devices",
+      ],
+    },
   ];
 
-  const imageList = [
-    "/image.png",
-    "/image copy.png",
-    "/image copy 4.png",
-    "/image copy 5.png",
-    "/image copy 6.png",
-    "/image copy 7.png",
-    "/image copy 10.png",
-    "/image copy 11.png",
-    "/image copy 8.png",
-    "/image copy 12.png",
-    "/image copy 13.png",
-    "/image copy 14.png",
-    "/image copy 15.png",
-    "/image copy 16.png",
-    "/image copy 53.png",
-    "/image copy 17.png",
-    "/image copy 18.png",
-    "/image copy 19.png",
-    "/image copy 25.png",
-    "/image copy 52.png",
-    "/image copy 20.png",
-    "/image copy 21.png",
-    "/image copy 22.png",
-    "/image copy 23.png",
-    "/image copy 24.png",
-    "/image copy 26.png",
-    "/image copy 27.png",
-    "/image copy 29.png",
-    "/image copy 28.png",
-    "/image copy 33.png",
-    "/image copy 35.png",
-    "/image copy 31.png",
-    "/image copy 32.png",
-    "/image copy 37.png",
-    "/image copy 34.png",
-    "/image copy 38.png",
-    "/image copy 40.png",
-    "/image copy 41.png",
-    "/image copy 42.png",
-    "/image copy 39.png",
-    "/image copy 43.png",
-    "/image copy 3.png",
-    "/image copy 44.png",
-    "/image copy 45.png",
-    "/image copy 46.png",
-  ];
-
-  const categories = ["Hassan Tech Store"];
-
-  const prices = [
-    329999,
-    499999,
-    299999,
-    229999,
-    299999,
-    249999,
-    219999,
-    169999,
-    249999,
-    189999,
-    169999,
-    199999,
-    399999,
-    279999,
-    399999,
-    549999,
-    239999,
-    449999,
-    229999,
-    399999,
-    8999,
-    4999,
-    12999,
-    9999,
-    129999,
-    109999,
-    249999,
-    199999,
-    14999,
-    49999,
-    9999,
-    7999,
-    12999,
-    6999,
-    89999,
-    149999,
-    199999,
-    6999,
-    3999,
-    1999,
-    4999,
-    59999,
-    44999,
-    199999,
-    349999,
-  ];
-
-  const brands = [
-    "Samsung",
-    "Apple",
-    "Google",
-    "OnePlus",
-    "Xiaomi",
-    "Oppo",
-    "Vivo",
-    "Realme",
-    "Various Brands",
-    "HP",
-    "Dell",
-    "Lenovo",
-    "ASUS",
-    "Acer",
-    "Apple",
-    "Apple",
-    "NVIDIA",
-    "NVIDIA",
-    "AMD",
-    "Various Brands",
-    "Various Brands",
-    "Various Brands",
-    "Various Brands",
-    "Various Brands",
-    "Various Brands",
-    "Samsung",
-    "LG",
-    "Sony",
-    "Various Brands",
-    "Various Brands",
-    "Various Brands",
-    "Various Brands",
-    "Various Brands",
-    "Various Brands",
-    "Various Brands",
-    "Various Brands",
-    "Various Brands",
-    "Various Brands",
-    "Various Brands",
-    "Various Brands",
-    "Various Brands",
-    "Various Brands",
-    "Various Brands",
-    "Apple",
-    "Apple",
-  ];
-
-  const colors = [
-    "Dark Gray",
-    "Orange",
-    "Black",
-    "Black",
-    "Black",
-    "Black",
-    "Gold",
-    "Black",
-    "Black",
-    "Silver",
-    "Black",
-    "Black",
-    "Black",
-    "Black",
-    "White",
-    "Black",
-    "Black",
-    "Black",
-    "Black",
-    "Black",
-    "Black",
-    "Black",
-    "Black",
-    "Black",
-    "Black",
-    "Black",
-    "Silver",
-    "Black",
-    "Black",
-    "Black",
-    "Black",
-    "Black",
-    "Black",
-    "Black",
-    "Black",
-    "Black",
-    "Black",
-    "Black",
-    "Black",
-    "Black",
-    "Black",
-    "Black",
-    "Silver",
-    "Space Gray",
-    "Silver",
-  ];
-
-  const storageList = [
-    "256GB",
-    "512GB",
-    "256GB",
-    "256GB",
-    "512GB",
-    "256GB",
-    "512GB",
-    "256GB",
-    "512GB",
-    "512GB",
-    "512GB",
-    "512GB",
-    "1TB",
-    "512GB",
-    "256GB",
-    "512GB",
-    null,
-    null,
-    null,
-    "1TB",
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    "256GB",
-    "128GB",
-    "256GB",
-    "256GB",
-  ];
-
-  const specificationsList = [
-    [
-      "Display: 6.9-inch Dynamic AMOLED 2X",
-      "Processor: Snapdragon 8 Elite",
-      "RAM: 12GB",
-      "Storage: 256GB",
-      "Camera: 200MP Main Camera",
-      "Battery: 5000mAh",
-      "Connectivity: 5G, Wi-Fi 7, Bluetooth",
-      "Security: Ultrasonic Fingerprint + Face Recognition",
-      "Refresh Rate: 120Hz",
-      "S Pen: Supported",
-    ],
-    [
-      "Display: 6.9-inch Super Retina XDR",
-      "Chip: Apple A19 Pro",
-      "RAM: 12GB",
-      "Storage: 512GB",
-      "Camera: 48MP Triple Camera System",
-      "Battery: All-Day Battery",
-      "Connectivity: 5G, Wi-Fi, Bluetooth",
-      "Security: Face ID",
-      "Refresh Rate: 120Hz ProMotion",
-      "Operating System: iOS",
-    ],
-    [
-      "Display: 6.3-inch OLED",
-      "Processor: Google Tensor",
-      "RAM: 12GB",
-      "Storage: 256GB",
-      "Camera: 50MP Main Camera",
-      "Battery: High-Capacity Battery",
-      "Connectivity: 5G, Wi-Fi, Bluetooth",
-      "Security: Face Unlock + Fingerprint",
-      "Refresh Rate: 120Hz",
-      "Operating System: Android",
-    ],
-    [
-      "Display: 6.82-inch AMOLED",
-      "Processor: Snapdragon 8 Elite",
-      "RAM: 12GB",
-      "Storage: 256GB",
-      "Camera: 50MP Triple Camera",
-      "Battery: 6000mAh",
-      "Charging: 100W Fast Charging",
-      "Connectivity: 5G, Wi-Fi, Bluetooth",
-      "Security: In-Display Fingerprint",
-      "Refresh Rate: 120Hz",
-    ],
-    [
-      "Display: 6.73-inch AMOLED",
-      "Processor: Snapdragon 8 Elite",
-      "RAM: 16GB",
-      "Storage: 512GB",
-      "Camera: 200MP Telephoto Camera",
-      "Battery: 5410mAh",
-      "Charging: 90W Fast Charging",
-      "Connectivity: 5G, Wi-Fi, Bluetooth",
-      "Security: In-Display Fingerprint",
-      "Refresh Rate: 120Hz",
-    ],
-    [
-      "Display: 6.78-inch AMOLED",
-      "Processor: MediaTek Dimensity 9400",
-      "RAM: 12GB",
-      "Storage: 256GB",
-      "Camera: 50MP Quad Camera",
-      "Battery: 5910mAh",
-      "Charging: 80W Fast Charging",
-      "Connectivity: 5G, Wi-Fi, Bluetooth",
-      "Security: In-Display Fingerprint",
-      "Refresh Rate: 120Hz",
-    ],
-    [
-      "Display: 6.78-inch AMOLED",
-      "Processor: MediaTek Dimensity 9400",
-      "RAM: 16GB",
-      "Storage: 512GB",
-      "Camera: 200MP Telephoto Camera",
-      "Battery: 6000mAh",
-      "Charging: 90W Fast Charging",
-      "Connectivity: 5G, Wi-Fi, Bluetooth",
-      "Security: In-Display Fingerprint",
-      "Refresh Rate: 120Hz",
-    ],
-    [
-      "Display: 6.78-inch AMOLED",
-      "Processor: Snapdragon 8 Elite",
-      "RAM: 12GB",
-      "Storage: 256GB",
-      "Camera: 50MP Main Camera",
-      "Battery: 6500mAh",
-      "Charging: 120W Fast Charging",
-      "Connectivity: 5G, Wi-Fi, Bluetooth",
-      "Security: In-Display Fingerprint",
-      "Refresh Rate: 120Hz",
-    ],
-    [
-      "Display: 15.6-inch Full HD",
-      "Processor: Intel Core i7",
-      "RAM: 16GB",
-      "Storage: 512GB SSD",
-      "Graphics: NVIDIA GeForce RTX",
-      "Refresh Rate: 144Hz",
-      "Keyboard: RGB Gaming Keyboard",
-      "Operating System: Windows 11",
-      "Connectivity: Wi-Fi 6, Bluetooth",
-      "Cooling: Dual Fan Cooling",
-    ],
-    [
-      "Display: 14-inch Full HD",
-      "Processor: Intel Core i7",
-      "RAM: 16GB",
-      "Storage: 512GB SSD",
-      "Graphics: Intel Integrated Graphics",
-      "Keyboard: Backlit Keyboard",
-      "Camera: HD Webcam",
-      "Operating System: Windows 11 Pro",
-      "Connectivity: Wi-Fi 6, Bluetooth",
-      "Security: Fingerprint Reader",
-    ],
-    [
-      "Display: 15.6-inch Full HD",
-      "Processor: Intel Core i5",
-      "RAM: 16GB",
-      "Storage: 512GB SSD",
-      "Graphics: Intel Iris Graphics",
-      "Camera: HD Webcam",
-      "Keyboard: Full-Size Keyboard",
-      "Operating System: Windows 11",
-      "Connectivity: Wi-Fi 6, Bluetooth",
-      "Audio: Stereo Speakers",
-    ],
-    [
-      "Display: 14-inch Full HD",
-      "Processor: Intel Core i5",
-      "RAM: 16GB",
-      "Storage: 512GB SSD",
-      "Graphics: Intel Iris Xe Graphics",
-      "Keyboard: Backlit Keyboard",
-      "Security: Fingerprint Reader",
-      "Operating System: Windows 11 Pro",
-      "Connectivity: Wi-Fi 6, Bluetooth",
-      "Camera: HD Webcam",
-    ],
-    [
-      "Display: 16-inch QHD",
-      "Processor: Intel Core i9",
-      "RAM: 32GB",
-      "Storage: 1TB SSD",
-      "Graphics: NVIDIA GeForce RTX",
-      "Refresh Rate: 240Hz",
-      "Keyboard: RGB Gaming Keyboard",
-      "Cooling: Advanced Cooling System",
-      "Operating System: Windows 11",
-      "Connectivity: Wi-Fi 6E, Bluetooth",
-    ],
-    [
-      "Display: 15.6-inch Full HD",
-      "Processor: Intel Core i7",
-      "RAM: 16GB",
-      "Storage: 512GB SSD",
-      "Graphics: NVIDIA GeForce RTX",
-      "Refresh Rate: 165Hz",
-      "Keyboard: RGB Gaming Keyboard",
-      "Cooling: Dual Fan Cooling",
-      "Operating System: Windows 11",
-      "Connectivity: Wi-Fi 6, Bluetooth",
-    ],
-    [
-      "Display: 13.6-inch Liquid Retina",
-      "Chip: Apple M4",
-      "Memory: 16GB Unified Memory",
-      "Storage: 256GB SSD",
-      "Camera: 1080p FaceTime HD Camera",
-      "Battery: All-Day Battery",
-      "Connectivity: Wi-Fi 6E, Bluetooth",
-      "Security: Touch ID",
-      "Operating System: macOS",
-      "Ports: USB-C / Thunderbolt",
-    ],
-    [
-      "Display: 14.2-inch Liquid Retina XDR",
-      "Chip: Apple M4 Pro",
-      "Memory: 24GB Unified Memory",
-      "Storage: 512GB SSD",
-      "Camera: 12MP Center Stage Camera",
-      "Battery: Long Battery Life",
-      "Connectivity: Wi-Fi 6E, Bluetooth",
-      "Security: Touch ID",
-      "Operating System: macOS",
-      "Ports: Thunderbolt / USB-C",
-    ],
-    [
-      "Architecture: NVIDIA Blackwell",
-      "VRAM: 12GB GDDR7",
-      "Ray Tracing: Supported",
-      "Upscaling: DLSS 4",
-      "Interface: PCIe 5.0",
-      "AI Cores: NVIDIA Tensor Cores",
-      "Memory: High-Speed GDDR7",
-      "Cooling: Advanced GPU Cooling",
-      "Output: DisplayPort + HDMI",
-      "Use: Gaming and AI Workloads",
-    ],
-    [
-      "Architecture: NVIDIA Blackwell",
-      "VRAM: 16GB GDDR7",
-      "Ray Tracing: Supported",
-      "Upscaling: DLSS 4",
-      "Interface: PCIe 5.0",
-      "AI Cores: NVIDIA Tensor Cores",
-      "Memory: High-Speed GDDR7",
-      "Cooling: Advanced GPU Cooling",
-      "Output: DisplayPort + HDMI",
-      "Use: High-End Gaming and AI",
-    ],
-    [
-      "Architecture: AMD RDNA 4",
-      "VRAM: 16GB GDDR6",
-      "Ray Tracing: Supported",
-      "Upscaling: AMD FSR",
-      "Interface: PCIe 5.0",
-      "Memory: High-Speed GDDR6",
-      "Output: DisplayPort + HDMI",
-      "Cooling: Advanced GPU Cooling",
-      "Performance: High-End Gaming",
-      "Technology: AMD Smart Technologies",
-    ],
-    [
-      "Processor: Intel Core i7",
-      "RAM: 32GB",
-      "Storage: 1TB SSD",
-      "Graphics: NVIDIA GeForce RTX",
-      "Motherboard: High Performance Gaming Motherboard",
-      "Case: RGB Gaming Case",
-      "Cooling: Liquid Cooling",
-      "Operating System: Windows 11",
-      "Connectivity: Wi-Fi, Ethernet, Bluetooth",
-      "Use: Gaming and Heavy Workloads",
-    ],
-    [
-      "Switch Type: Mechanical Switches",
-      "Backlight: RGB Lighting",
-      "Layout: Full-Size",
-      "Anti-Ghosting: Supported",
-      "Key Rollover: N-Key Rollover",
-      "Connection: USB Wired",
-      "Controls: Dedicated Media Controls",
-      "Design: Gaming Design",
-      "Build: Durable Construction",
-      "Compatibility: Windows, macOS",
-    ],
-    [
-      "Sensor: High Precision Optical Sensor",
-      "Lighting: RGB Lighting",
-      "DPI: Adjustable DPI",
-      "Buttons: Programmable Buttons",
-      "Design: Ergonomic Gaming Design",
-      "Connection: USB Wired",
-      "Tracking: High-Speed Tracking",
-      "Response: Low-Latency Response",
-      "Grip: Comfortable Grip",
-      "Compatibility: Windows, macOS",
-    ],
-    [
-      "Connection: 2.4GHz Wireless",
-      "Audio: Surround Sound",
-      "Microphone: Noise-Cancelling Microphone",
-      "Drivers: 40mm Audio Drivers",
-      "Battery: Long Battery Life",
-      "Headband: Adjustable Headband",
-      "Latency: Low-Latency Audio",
-      "Charging: USB-C",
-      "Controls: On-Headset Controls",
-      "Use: Gaming and Multimedia",
-    ],
-    [
-      "Connection: Wireless Connectivity",
-      "Controls: Dual Analog Sticks",
-      "Feedback: Vibration Feedback",
-      "Buttons: Responsive Buttons",
-      "Design: Ergonomic Design",
-      "Charging: USB-C",
-      "Latency: Low Latency",
-      "Compatibility: PC Compatible",
-      "Controls: Trigger Buttons",
-      "Use: Gaming",
-    ],
-    [
-      "Display: LED Panel",
-      "Resolution: 4K Ultra HD",
-      "HDR: HDR Support",
-      "Smart Features: Smart TV Platform",
-      "HDMI: Multiple HDMI Ports",
-      "Connectivity: Wi-Fi",
-      "Audio: Built-in Stereo Speakers",
-      "USB: USB Media Support",
-      "Remote: Smart Remote Control",
-      "Use: Streaming and Entertainment",
-    ],
-    [
-      "Display: 4K UHD",
-      "Processor: Samsung Crystal Processor",
-      "Platform: Samsung Smart TV",
-      "HDR: HDR Support",
-      "Connectivity: Wi-Fi, Bluetooth",
-      "HDMI: Multiple HDMI Ports",
-      "Audio: Built-in Speakers",
-      "Remote: Smart Remote",
-      "Streaming: Smart Streaming Apps",
-      "Resolution: 3840 × 2160",
-    ],
-    [
-      "Display: OLED Panel",
-      "Resolution: 4K Ultra HD",
-      "HDR: Dolby Vision + HDR",
-      "Audio: Dolby Atmos",
-      "Platform: webOS",
-      "Processor: AI Picture Processor",
-      "Connectivity: Wi-Fi, Bluetooth",
-      "HDMI: HDMI 2.1",
-      "Gaming: High Refresh Gaming Support",
-      "Smart Features: Voice Control",
-    ],
-    [
-      "Display: 4K HDR OLED",
-      "Processor: Sony XR Processor",
-      "Platform: Google TV",
-      "HDR: Dolby Vision",
-      "Audio: Dolby Atmos",
-      "HDMI: HDMI 2.1",
-      "Connectivity: Wi-Fi, Bluetooth",
-      "Voice: Voice Control",
-      "Gaming: HDMI 2.1 Gaming Support",
-      "Resolution: 4K Ultra HD",
-    ],
-    [
-      "Bluetooth: Bluetooth 5.3",
-      "Audio: Powerful Stereo Sound",
-      "Design: Portable Design",
-      "Water Resistance: Supported",
-      "Battery: Long Battery Life",
-      "Microphone: Built-in Microphone",
-      "Charging: USB-C",
-      "Connection: Wireless",
-      "Controls: Physical Audio Controls",
-      "Use: Indoor and Outdoor Audio",
-    ],
-    [
-      "Audio: 5.1 Channel Surround Sound",
-      "Subwoofer: Powerful Subwoofer",
-      "Sound: Dolby Audio",
-      "Connection: Wireless Connectivity",
-      "Port: HDMI ARC",
-      "Bluetooth: Supported",
-      "Control: Remote Control",
-      "Speakers: Multi-Speaker Setup",
-      "Mode: Cinema Sound",
-      "Use: Home Entertainment",
-    ],
-    [
-      "Noise Cancellation: Active Noise Cancellation",
-      "Bluetooth: Bluetooth 5.3",
-      "Audio: High Quality Audio",
-      "Drivers: 40mm Drivers",
-      "Battery: Long Battery Life",
-      "Microphone: Built-in Microphone",
-      "Charging: USB-C",
-      "Cushions: Comfortable Ear Cushions",
-      "Connection: Wireless",
-      "Use: Music, Calls and Entertainment",
-    ],
-    [
-      "Noise Cancellation: Active Noise Cancellation",
-      "Bluetooth: Bluetooth 5.3",
-      "Audio: Premium Sound Quality",
-      "Controls: Touch Controls",
-      "Case: Wireless Charging Case",
-      "Microphones: Multiple Microphones",
-      "Gaming: Low Latency Mode",
-      "Water Resistance: Supported",
-      "Connection: True Wireless",
-      "Use: Music, Calls and Gaming",
-    ],
-    [
-      "Display: AMOLED Touch Display",
-      "Health: Heart Rate Monitoring",
-      "Health: Blood Oxygen Monitoring",
-      "Health: Sleep Tracking",
-      "Connectivity: Bluetooth",
-      "Sports: Multiple Sports Modes",
-      "Water Resistance: Supported",
-      "Battery: Long Battery Life",
-      "Controls: Touchscreen",
-      "Features: Smart Notifications",
-    ],
-    [
-      "Display: Color AMOLED",
-      "Health: Heart Rate Monitoring",
-      "Activity: Step Counter",
-      "Health: Sleep Tracking",
-      "Fitness: Workout Tracking",
-      "Water Resistance: Supported",
-      "Connectivity: Bluetooth",
-      "Battery: Long Battery Life",
-      "Controls: Touchscreen",
-      "Features: Activity Notifications",
-    ],
-    [
-      "Sensor: High Resolution Image Sensor",
-      "Zoom: Optical Zoom",
-      "Video: 4K Video Recording",
-      "Focus: Autofocus System",
-      "Stabilization: Image Stabilization",
-      "Display: LCD Display",
-      "Connectivity: Wi-Fi",
-      "Port: USB-C",
-      "Storage: SD Memory Card Support",
-      "Use: Photography and Video",
-    ],
-    [
-      "Sensor: APS-C Image Sensor",
-      "Resolution: 24MP",
-      "Lens: Interchangeable Lens",
-      "Viewfinder: Optical Viewfinder",
-      "Video: Full HD / 4K Video",
-      "Focus: Autofocus System",
-      "Controls: Manual Controls",
-      "Flash: External Flash Support",
-      "Storage: SD Memory Card Support",
-      "Use: Professional Photography",
-    ],
-    [
-      "Sensor: Full-Frame Image Sensor",
-      "Resolution: 24MP",
-      "Lens: Interchangeable Lens",
-      "Viewfinder: Electronic Viewfinder",
-      "Video: 4K Video Recording",
-      "Focus: Fast Autofocus",
-      "Stabilization: Image Stabilization",
-      "Connectivity: Wi-Fi",
-      "Storage: Memory Card Support",
-      "Use: Photography and Video",
-    ],
-    [
-      "Battery Capacity: 20000mAh",
-      "Charging: Fast Charging Support",
-      "Input: USB-C Input",
-      "Output: USB-A Output",
-      "Ports: Multiple Charging Ports",
-      "Indicator: LED Battery Indicator",
-      "Protection: Overcharge Protection",
-      "Safety: Overheat Protection",
-      "Design: Compact Portable Design",
-      "Compatibility: Smartphones and USB Devices",
-    ],
-    [
-      "Charging: Fast Charging Technology",
-      "Port: USB-C",
-      "Power: High Power Output",
-      "Protection: Overcharge Protection",
-      "Protection: Overheat Protection",
-      "Safety: Short Circuit Protection",
-      "Design: Compact Design",
-      "Compatibility: Wide Device Compatibility",
-      "Input: AC Power",
-      "Use: Smartphones, Tablets and Accessories",
-    ],
-    [
-      "Connector: USB Type-C",
-      "Charging: Fast Charging Support",
-      "Data: High-Speed Data Transfer",
-      "Build: Durable Cable Construction",
-      "Compatibility: Universal USB-C Compatibility",
-      "Design: Flexible Cable",
-      "Connection: Stable Connection",
-      "Length: Standard Charging Cable Length",
-      "Use: Charging and Data Transfer",
-      "Port Type: USB Type-C",
-    ],
-    [
-      "Technology: Qi Wireless Charging",
-      "Charging: Fast Wireless Charging",
-      "Indicator: LED Charging Indicator",
-      "Protection: Overheat Protection",
-      "Protection: Overcharge Protection",
-      "Design: Compact Design",
-      "Input: USB-C",
-      "Compatibility: Wide Device Compatibility",
-      "Connection: Wireless",
-      "Use: Smartphones and Compatible Devices",
-    ],
-    [
-      "Display: 10.9-inch Touch Display",
-      "Processor: Octa-Core Processor",
-      "RAM: 8GB",
-      "Storage: 256GB",
-      "Camera: High Resolution Camera",
-      "Connectivity: Wi-Fi",
-      "Port: USB-C",
-      "Battery: Long Battery Life",
-      "Operating System: Android",
-      "Use: Study, Work and Entertainment",
-    ],
-    [
-      "Display: 11-inch AMOLED",
-      "Processor: Octa-Core Processor",
-      "RAM: 8GB",
-      "Storage: 128GB",
-      "Operating System: Android",
-      "Camera: Dual Camera System",
-      "Connectivity: Wi-Fi 6, Bluetooth",
-      "Charging: Fast Charging",
-      "Port: USB-C",
-      "Use: Study, Work and Entertainment",
-    ],
-    [
-      "Display: 11-inch Liquid Retina",
-      "Chip: Apple M3",
-      "RAM: 8GB",
-      "Storage: 256GB",
-      "Camera: 12MP Camera",
-      "Connectivity: Wi-Fi, Bluetooth",
-      "Port: USB-C",
-      "Accessory: Apple Pencil Support",
-      "Operating System: iPadOS",
-      "Use: Study, Work and Creativity",
-    ],
-    [
-      "Display: 13-inch Ultra Retina XDR",
-      "Chip: Apple M4",
-      "RAM: 8GB",
-      "Storage: 256GB",
-      "Camera: 12MP Wide Camera",
-      "Connectivity: Wi-Fi, Bluetooth",
-      "Port: Thunderbolt USB-C",
-      "Accessory: Apple Pencil Pro Support",
-      "Operating System: iPadOS",
-      "Use: Professional Work and Creativity",
-    ],
-  ];
-
-  const products = productNames.map((name, index) => {
-    const mainImage = imageList[index];
+  const products = productData.map((item, index) => {
+    const { name, price, image, brand, color, storage, specifications } =
+      item;
 
     return {
       id: index + 1,
       name,
-      price: prices[index],
+      price,
 
-      rating: Number(
-        (4.1 + (index % 9) / 10).toFixed(1)
-      ),
-
+      rating: Number((4.1 + (index % 9) / 10).toFixed(1)),
       reviews: 50 + index * 17,
-      brand: brands[index],
-      category: categories[index % categories.length],
-      color: colors[index],
-      storage: storageList[index],
+      brand,
+      category: "Hassan Tech Store",
+      color,
+      storage,
 
       warranty: "1 Year Warranty",
       delivery: "Free Delivery",
@@ -921,27 +590,19 @@ function ProductDetail() {
 
       description: `Buy the ${name} from Hassan Tech Store at an attractive price. This product is designed with quality materials and modern technology. It offers excellent performance, reliable build quality and a premium user experience. Perfect for personal use, work, entertainment and everyday activities.`,
 
-      specifications: specificationsList[index],
+      specifications,
 
-      imageURL: mainImage,
-      images: [mainImage],
+      imageURL: image,
+      images: [image],
     };
   });
 
-  const product = products.find(
-    (item) => item.id === Number(id)
-  );
+  const product = products.find((item) => item.id === Number(id));
 
-  const [selectedImage, setSelectedImage] = useState(
-    product?.imageURL
-  );
+  const [selectedImage, setSelectedImage] = useState(product?.imageURL);
 
   useEffect(() => {
-    const timer = setTimeout(
-      () => setVisible(true),
-      50
-    );
-
+    const timer = setTimeout(() => setVisible(true), 50);
     return () => clearTimeout(timer);
   }, []);
 
@@ -979,9 +640,7 @@ function ProductDetail() {
       <section className="mx-auto max-w-7xl px-3 py-6 sm:px-4 sm:py-8">
         <div
           className={`grid gap-5 transition-all duration-700 ease-out sm:gap-6 lg:grid-cols-2 ${
-            visible
-              ? "translate-y-0 opacity-100"
-              : "translate-y-6 opacity-0"
+            visible ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
           }`}
         >
           <div className="rounded-xl bg-white p-3 shadow-sm transition-all duration-500 hover:shadow-md sm:p-5">
@@ -1016,9 +675,7 @@ function ProductDetail() {
 
           <div
             className="rounded-xl bg-white p-4 shadow-sm transition-all duration-500 hover:shadow-md sm:p-6"
-            style={{
-              transitionDelay: "100ms",
-            }}
+            style={{ transitionDelay: "100ms" }}
           >
             <p className="text-sm font-semibold text-orange-500">
               {product.category}
@@ -1029,9 +686,7 @@ function ProductDetail() {
             </h1>
 
             <div className="mt-4 flex flex-wrap items-center gap-3 sm:gap-4">
-              <span className="text-yellow-500">
-                ★ {product.rating}
-              </span>
+              <span className="text-yellow-500">★ {product.rating}</span>
 
               <span className="text-sm text-gray-400">
                 {product.reviews} Reviews
@@ -1050,9 +705,7 @@ function ProductDetail() {
 
             <div className="mt-6 space-y-3 border-y border-gray-100 py-5">
               <div className="flex items-start justify-between gap-4">
-                <span className="text-sm text-gray-500">
-                  Brand
-                </span>
+                <span className="text-sm text-gray-500">Brand</span>
 
                 <span className="text-right text-sm font-semibold text-gray-800">
                   {product.brand}
@@ -1060,9 +713,7 @@ function ProductDetail() {
               </div>
 
               <div className="flex items-start justify-between gap-4">
-                <span className="text-sm text-gray-500">
-                  Color
-                </span>
+                <span className="text-sm text-gray-500">Color</span>
 
                 <span className="text-right text-sm font-semibold text-gray-800">
                   {product.color}
@@ -1071,9 +722,7 @@ function ProductDetail() {
 
               {product.storage && (
                 <div className="flex items-start justify-between gap-4">
-                  <span className="text-sm text-gray-500">
-                    Storage
-                  </span>
+                  <span className="text-sm text-gray-500">Storage</span>
 
                   <span className="text-right text-sm font-semibold text-gray-800">
                     {product.storage}
@@ -1082,9 +731,7 @@ function ProductDetail() {
               )}
 
               <div className="flex items-start justify-between gap-4">
-                <span className="text-sm text-gray-500">
-                  Warranty
-                </span>
+                <span className="text-sm text-gray-500">Warranty</span>
 
                 <span className="text-right text-sm font-semibold text-gray-800">
                   {product.warranty}
@@ -1092,9 +739,7 @@ function ProductDetail() {
               </div>
 
               <div className="flex items-start justify-between gap-4">
-                <span className="text-sm text-gray-500">
-                  Delivery
-                </span>
+                <span className="text-sm text-gray-500">Delivery</span>
 
                 <span className="text-right text-sm font-semibold text-green-600">
                   {product.delivery}
@@ -1103,17 +748,11 @@ function ProductDetail() {
             </div>
 
             <div className="mt-6">
-              <p className="mb-3 text-sm font-bold text-gray-700">
-                Quantity
-              </p>
+              <p className="mb-3 text-sm font-bold text-gray-700">Quantity</p>
 
               <div className="flex items-center">
                 <button
-                  onClick={() =>
-                    setQuantity((q) =>
-                      Math.max(1, q - 1)
-                    )
-                  }
+                  onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                   className="h-10 w-10 rounded-l border border-gray-300 bg-gray-100 text-lg font-bold text-gray-700 transition-all duration-200 hover:bg-gray-200 active:scale-95"
                 >
                   -
@@ -1124,9 +763,7 @@ function ProductDetail() {
                 </span>
 
                 <button
-                  onClick={() =>
-                    setQuantity((q) => q + 1)
-                  }
+                  onClick={() => setQuantity((q) => q + 1)}
                   className="h-10 w-10 rounded-r border border-gray-300 bg-gray-100 text-lg font-bold text-gray-700 transition-all duration-200 hover:bg-gray-200 active:scale-95"
                 >
                   +
@@ -1162,13 +799,9 @@ function ProductDetail() {
       <section className="mx-auto max-w-7xl px-3 pb-6 sm:px-4 sm:pb-8">
         <div
           className={`rounded-xl bg-white p-4 shadow-sm transition-all duration-700 ease-out hover:shadow-md sm:p-6 ${
-            visible
-              ? "translate-y-0 opacity-100"
-              : "translate-y-5 opacity-0"
+            visible ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0"
           }`}
-          style={{
-            transitionDelay: "150ms",
-          }}
+          style={{ transitionDelay: "150ms" }}
         >
           <h2 className="text-lg font-black text-gray-800 sm:text-xl">
             Product Description
@@ -1183,29 +816,23 @@ function ProductDetail() {
       <section className="mx-auto max-w-7xl px-3 pb-6 sm:px-4 sm:pb-8">
         <div
           className={`rounded-xl bg-white p-4 shadow-sm transition-all duration-700 ease-out hover:shadow-md sm:p-6 ${
-            visible
-              ? "translate-y-0 opacity-100"
-              : "translate-y-5 opacity-0"
+            visible ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0"
           }`}
-          style={{
-            transitionDelay: "250ms",
-          }}
+          style={{ transitionDelay: "250ms" }}
         >
           <h2 className="text-lg font-black text-gray-800 sm:text-xl">
             Specifications
           </h2>
 
           <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {product.specifications.map(
-              (specification, index) => (
-                <div
-                  key={index}
-                  className="rounded-lg bg-gray-50 p-4 text-sm font-semibold text-gray-700 transition-all duration-300 hover:-translate-y-0.5 hover:bg-orange-50 hover:text-gray-800"
-                >
-                  {specification}
-                </div>
-              )
-            )}
+            {product.specifications.map((specification, index) => (
+              <div
+                key={index}
+                className="rounded-lg bg-gray-50 p-4 text-sm font-semibold text-gray-700 transition-all duration-300 hover:-translate-y-0.5 hover:bg-orange-50 hover:text-gray-800"
+              >
+                {specification}
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -1213,13 +840,9 @@ function ProductDetail() {
       <section className="mx-auto max-w-7xl px-3 pb-8 sm:px-4 sm:pb-10">
         <div
           className={`rounded-xl bg-white p-4 shadow-sm transition-all duration-700 ease-out hover:shadow-md sm:p-6 ${
-            visible
-              ? "translate-y-0 opacity-100"
-              : "translate-y-5 opacity-0"
+            visible ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0"
           }`}
-          style={{
-            transitionDelay: "350ms",
-          }}
+          style={{ transitionDelay: "350ms" }}
         >
           <h2 className="text-lg font-black text-gray-800 sm:text-xl">
             Seller Information
@@ -1227,9 +850,7 @@ function ProductDetail() {
 
           <div className="mt-4 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
             <div>
-              <p className="font-bold text-gray-800">
-                {product.seller}
-              </p>
+              <p className="font-bold text-gray-800">{product.seller}</p>
 
               <p className="mt-1 text-sm text-gray-500">
                 Trusted Hassan Tech Store Seller
