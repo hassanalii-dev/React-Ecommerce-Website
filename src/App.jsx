@@ -345,31 +345,29 @@ function App() {
 
                   </div>
 
-                  {/* PREVIOUS ARROW */}
+                  {/* LEFT ARROW */}
 
                   <button
                     type="button"
                     onClick={previousSlide}
                     aria-label="Previous image"
-                    className="absolute left-1 top-[45] z-30 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/30 text-white shadow-lg backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-black/50 active:scale-95 sm:top-1/2 sm:left-1"
+                    className="absolute left-1 top-1/2 z-30 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/30 text-2xl font-light text-white shadow-lg backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-black/50 active:scale-95"
                   >
-                    <span className="flex h-full w-full items-center justify-center text-[25px] font-light leading-none -translate-y-[3px]">
-                      ‹
-                    </span>
+                    <span className="-translate-y-1">‹</span>
                   </button>
 
-                  {/* NEXT ARROW */}
+                  {/* RIGHT ARROW */}
 
                   <button
                     type="button"
                     onClick={nextSlide}
                     aria-label="Next image"
-                    className="absolute right-1 top-[45] z-30 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/30 text-white shadow-lg backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-black/50 active:scale-95 sm:top-1/2 sm:right-1"
+                    className="absolute right-1 top-1/2 z-30 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/30 text-2xl font-light text-white shadow-lg backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-black/50 active:scale-95"
                   >
-                    <span className="flex h-full w-full items-center justify-center text-[25px] font-light leading-none -translate-y-[3px]">
-                      ›
-                    </span>
+                    <span className="-translate-y-1">›</span>
                   </button>
+
+
 
                   {/* DOTS */}
 
