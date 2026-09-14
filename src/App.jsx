@@ -166,13 +166,16 @@ function App() {
       }
 
       localStorage.setItem("hassanTechCart", JSON.stringify(cart));
+
       window.dispatchEvent(new Event("cartUpdated"));
     } catch (error) {
       console.error("Add to cart error:", error);
     }
   };
 
-  const heroImages = trendingProducts.map((product) => product.image);
+  const heroImages = trendingProducts.map(
+    (product) => product.image
+  );
 
   const carouselImages = [
     heroImages[heroImages.length - 1],
@@ -247,6 +250,8 @@ function App() {
   return (
     <main className="min-h-screen overflow-x-hidden bg-gray-100">
 
+      {/* HERO SECTION */}
+
       <section className="relative overflow-hidden bg-gradient-to-r from-orange-500 via-orange-500 to-orange-400">
 
         <div className="absolute -right-20 -top-20 h-60 w-60 rounded-full bg-white/10 blur-3xl sm:h-80 sm:w-80" />
@@ -260,6 +265,9 @@ function App() {
               : "translate-y-8 opacity-0"
           }`}
         >
+
+          {/* HERO TEXT */}
+
           <div className="w-full max-w-2xl text-center md:text-left">
 
             <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-orange-100 sm:text-sm sm:tracking-[0.25em]">
@@ -295,7 +303,10 @@ function App() {
               </NavLink>
 
             </div>
+
           </div>
+
+          {/* HERO CAROUSEL */}
 
           <div className="w-full max-w-sm md:max-w-lg">
 
@@ -318,41 +329,51 @@ function App() {
                       transform: `translateX(-${carouselIndex * 100}%)`,
                     }}
                   >
+
                     {carouselImages.map((image, index) => (
                       <div
                         key={index}
                         className="h-full min-w-full flex-shrink-0"
                       >
+
                         <img
                           src={image}
                           alt={`Hassan Tech Store Product ${index + 1}`}
                           className="h-full w-full object-contain p-1 sm:p-2"
                         />
+
                       </div>
                     ))}
+
                   </div>
+
+                  {/* PREVIOUS ARROW */}
 
                   <button
                     type="button"
                     onClick={previousSlide}
                     aria-label="Previous image"
-                    className="absolute left-1 top-1/2 z-30 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/30 text-2xl font-light leading-none text-white shadow-lg backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-black/50 active:scale-95 sm:left-1"
+                    className="absolute left-1 top-1/2 z-30 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/30 text-white shadow-lg backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-black/50 active:scale-95 sm:left-1"
                   >
-                    <span className="flex h-full w-full items-center justify-center text-[25px] font-light leading-none -translate-y-[4px]">
-  ‹
-</span>
+                    <span className="flex h-full w-full items-center justify-center text-[25px] font-light leading-none -translate-y-[3px]">
+                      ‹
+                    </span>
                   </button>
+
+                  {/* NEXT ARROW */}
 
                   <button
                     type="button"
                     onClick={nextSlide}
                     aria-label="Next image"
-                    className="absolute right-1 top-1/2 z-30 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/30 text-2xl font-light leading-none text-white shadow-lg backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-black/50 active:scale-95 sm:right-1"
+                    className="absolute right-1 top-1/2 z-30 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/30 text-white shadow-lg backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-black/50 active:scale-95 sm:right-1"
                   >
-                    <span className="flex h-full w-full items-center justify-center text-[25px] font-light leading-none -translate-y-[4px]">
+                    <span className="flex h-full w-full items-center justify-center text-[25px] font-light leading-none -translate-y-[3px]">
                       ›
                     </span>
                   </button>
+
+                  {/* DOTS */}
 
                   <div className="absolute bottom-2 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1 rounded-full border border-white/20 bg-black/25 px-2 py-1 backdrop-blur-md sm:bottom-0">
 
@@ -373,11 +394,18 @@ function App() {
                   </div>
 
                 </div>
+
               </div>
+
             </div>
+
           </div>
+
         </div>
+
       </section>
+
+      {/* CATEGORIES */}
 
       <section className="mx-auto max-w-7xl px-3 py-7 sm:px-4 sm:py-8">
 
@@ -388,6 +416,7 @@ function App() {
               : "translate-y-5 opacity-0"
           }`}
         >
+
           <div className="min-w-0">
 
             <p className="text-xs font-bold uppercase tracking-widest text-orange-500">
@@ -443,6 +472,8 @@ function App() {
           ))}
 
         </div>
+
+        {/* TRENDING */}
 
         <div className="mt-8 sm:mt-10">
 
@@ -530,12 +561,17 @@ function App() {
                   </NavLink>
 
                 </div>
+
               </div>
             ))}
 
           </div>
+
         </div>
+
       </section>
+
+      {/* POPULAR PRODUCTS */}
 
       <section className="bg-white py-8 sm:py-10">
 
@@ -625,12 +661,17 @@ function App() {
                   </NavLink>
 
                 </div>
+
               </div>
             ))}
 
           </div>
+
         </div>
+
       </section>
+
+      {/* WHY CHOOSE US */}
 
       <section className="mx-auto max-w-7xl px-3 py-8 sm:px-4 sm:py-10">
 
@@ -698,7 +739,10 @@ function App() {
           ))}
 
         </div>
+
       </section>
+
+      {/* CTA */}
 
       <section className="mx-auto max-w-7xl px-3 pb-8 sm:px-4 sm:pb-12">
 
@@ -731,6 +775,7 @@ function App() {
           </NavLink>
 
         </div>
+
       </section>
 
     </main>
