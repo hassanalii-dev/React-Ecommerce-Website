@@ -6,7 +6,9 @@ import { useEffect, useState } from "react";
 function App() {
   const [visible, setVisible] = useState(false);
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [carouselIndex, setCarouselIndex] = useState(1);
   const [direction, setDirection] = useState("next");
+  const [isTransitioning, setIsTransitioning] = useState(true);
 
   const categories = [
     { name: "Mobiles", image: "/image copy.png" },
@@ -123,6 +125,12 @@ function App() {
 
   const heroImages = trendingProducts.map((product) => product.image);
 
+  const carouselImages = [
+    heroImages[heroImages.length - 1],
+    ...heroImages,
+    heroImages[0],
+  ];
+
   useEffect(() => {
     const timer = setTimeout(() => {
       setVisible(true);
@@ -132,17 +140,55 @@ function App() {
   }, []);
 
   const nextSlide = () => {
+    if (!isTransitioning) return;
+
     setDirection("next");
     setCurrentSlide((prev) =>
       prev === heroImages.length - 1 ? 0 : prev + 1
     );
+    setCarouselIndex((prev) => prev + 1);
   };
 
   const previousSlide = () => {
+    if (!isTransitioning) return;
+
     setDirection("prev");
     setCurrentSlide((prev) =>
       prev === 0 ? heroImages.length - 1 : prev - 1
     );
+    setCarouselIndex((prev) => prev - 1);
+  };
+
+  const handleSlideEnd = () => {
+    if (carouselIndex === carouselImages.length - 1) {
+      setIsTransitioning(false);
+      setCarouselIndex(1);
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          setIsTransitioning(true);
+        });
+      });
+    }
+
+    if (carouselIndex === 0) {
+      setIsTransitioning(false);
+      setCarouselIndex(heroImages.length);
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          setIsTransitioning(true);
+        });
+      });
+    }
+  };
+
+  const goToSlide = (index) => {
+    if (!isTransitioning || index === currentSlide) return;
+
+    setDirection(index > currentSlide ? "next" : "prev");
+    setCurrentSlide(index);
+    setCarouselIndex(index + 1);
   };
 
   return (
@@ -202,65 +248,55 @@ function App() {
 
               <div className="relative overflow-hidden rounded-[1.5rem] border border-white/30 bg-white/10 p-1.5 shadow-2xl backdrop-blur-sm sm:rounded-[2rem] sm:p-2">
                 <div className="relative h-[230px] overflow-hidden rounded-[1.2rem] bg-white sm:h-[330px] sm:rounded-[1.5rem] md:h-[350px]">
-                  {heroImages.map((image, index) => {
-                    let slidePosition = "translate-x-full";
 
-                    if (index === currentSlide) {
-                      slidePosition = "translate-x-0";
-                    }
+                  {/* CAROUSEL TRACK */}
 
-                    if (
-                      direction === "next" &&
-                      index ===
-                        (currentSlide - 1 + heroImages.length) %
-                          heroImages.length
-                    ) {
-                      slidePosition = "-translate-x-full";
-                    }
-
-                    if (
-                      direction === "prev" &&
-                      index ===
-                        (currentSlide + 1) % heroImages.length
-                    ) {
-                      slidePosition = "translate-x-full";
-                    }
-
-                    return (
-                      <img
+                  <div
+                    onTransitionEnd={handleSlideEnd}
+                    className={`flex h-full w-full ${
+                      isTransitioning
+                        ? "transition-transform duration-700 ease-in-out"
+                        : ""
+                    }`}
+                    style={{
+                      transform: `translateX(-${carouselIndex * 100}%)`,
+                    }}
+                  >
+                    {carouselImages.map((image, index) => (
+                      <div
                         key={index}
-                        src={image}
-                        alt={`Hassan Tech Store Product ${index + 1}`}
-                        className={`absolute inset-0 h-full w-full object-contain p-1 transition-transform duration-700 ease-in-out sm:p-2 ${slidePosition}`}
-                      />
-                    );
-                  })}
+                        className="h-full min-w-full flex-shrink-0"
+                      >
+                        <img
+                          src={image}
+                          alt={`Hassan Tech Store Product ${index + 1}`}
+                          className="h-full w-full object-contain p-1 sm:p-2"
+                        />
+                      </div>
+                    ))}
+                  </div>
 
                   {/* LEFT ARROW */}
 
-<button
-  type="button"
-  onClick={previousSlide}
-  aria-label="Previous image"
-  className="absolute left-2 top-1/2 z-30 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/30 text-2xl font-light leading-none text-white shadow-lg backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-black/50 active:scale-95 sm:left-2"
->
-  <span className="flex h-full w-full items-center justify-center pb-1">
-    ‹
-  </span>
-</button>
+                  <button
+                    type="button"
+                    onClick={previousSlide}
+                    aria-label="Previous image"
+                    className="absolute left-1 top-1/2 z-30 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/30 text-2xl font-light text-white shadow-lg backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-black/50 active:scale-95"
+                  >
+                    <span className="-translate-y-1">‹</span>
+                  </button>
 
-{/* RIGHT ARROW */}
+                  {/* RIGHT ARROW */}
 
-<button
-  type="button"
-  onClick={nextSlide}
-  aria-label="Next image"
-  className="absolute right-2 top-1/2 z-30 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/30 text-2xl font-light leading-none text-white shadow-lg backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-black/50 active:scale-95 sm:right-2"
->
-  <span className="flex h-full w-full items-center justify-center pb-1">
-    ›
-  </span>
-</button>
+                  <button
+                    type="button"
+                    onClick={nextSlide}
+                    aria-label="Next image"
+                    className="absolute right-1 top-1/2 z-30 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/30 text-2xl font-light text-white shadow-lg backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-black/50 active:scale-95"
+                  >
+                    <span className="-translate-y-1">›</span>
+                  </button>
 
                   {/* SLIDER DOTS */}
 
@@ -269,12 +305,7 @@ function App() {
                       <button
                         key={index}
                         type="button"
-                        onClick={() => {
-                          setDirection(
-                            index > currentSlide ? "next" : "prev"
-                          );
-                          setCurrentSlide(index);
-                        }}
+                        onClick={() => goToSlide(index)}
                         aria-label={`Go to image ${index + 1}`}
                         className={`h-1.5 rounded-full shadow-sm transition-all duration-300 sm:h-2 ${
                           index === currentSlide

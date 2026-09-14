@@ -7,6 +7,54 @@ function ProductDetail() {
   const [visible, setVisible] = useState(false);
   const [quantity, setQuantity] = useState(1);
 
+    const addToCart = (goToCart = false) => {
+    try {
+      const savedCart =
+        JSON.parse(localStorage.getItem("hassanTechCart")) || [];
+
+      const existingProduct = savedCart.find(
+        (item) => item.id === product.id
+      );
+
+      let updatedCart;
+
+      if (existingProduct) {
+        updatedCart = savedCart.map((item) =>
+          item.id === product.id
+            ? {
+                ...item,
+                quantity: item.quantity + quantity,
+              }
+            : item
+        );
+      } else {
+        updatedCart = [
+          ...savedCart,
+          {
+            id: product.id,
+            name: product.name,
+            price: product.price,
+            image: product.imageURL,
+            quantity: quantity,
+          },
+        ];
+      }
+
+      localStorage.setItem(
+        "hassanTechCart",
+        JSON.stringify(updatedCart)
+      );
+
+      window.dispatchEvent(new Event("cartUpdated"));
+
+      if (goToCart) {
+        window.location.href = "/cart";
+      }
+    } catch (error) {
+      console.error("Cart error:", error);
+    }
+  };
+
   const productNames = [
     "Samsung Galaxy S25 Ultra",
     "iPhone 17 Pro Max",
@@ -867,7 +915,7 @@ function ProductDetail() {
       delivery: "Free Delivery",
       stock: "In Stock",
 
-      seller: "Hassan Tech Store Official Store",
+      seller: "Hassan Tech Official Store",
 
       description: `Buy the ${name} from Hassan Tech Store at an attractive price. This product is designed with quality materials and modern technology. It offers excellent performance, reliable build quality and a premium user experience. Perfect for personal use, work, entertainment and everyday activities.`,
 
@@ -1109,15 +1157,23 @@ function ProductDetail() {
 
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
 
-              <button className="rounded-lg border-2 border-orange-500 py-3 font-bold text-orange-500 transition-all duration-300 hover:-translate-y-0.5 hover:bg-orange-50 hover:shadow-sm active:translate-y-0">
-                Add to Cart
-              </button>
+  <button
+    type="button"
+    onClick={() => addToCart(false)}
+    className="rounded-lg border-2 border-orange-500 py-3 font-bold text-orange-500 transition-all duration-300 hover:-translate-y-0.5 hover:bg-orange-50 hover:shadow-sm active:translate-y-0"
+  >
+    Add to Cart
+  </button>
 
-              <button className="rounded-lg bg-orange-500 py-3 font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-orange-600 hover:shadow-lg active:translate-y-0">
-                Buy Now
-              </button>
+  <button
+    type="button"
+    onClick={() => addToCart(true)}
+    className="rounded-lg bg-orange-500 py-3 font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-orange-600 hover:shadow-lg active:translate-y-0"
+  >
+    Buy Now
+  </button>
 
-            </div>
+</div>
 
           </div>
 
