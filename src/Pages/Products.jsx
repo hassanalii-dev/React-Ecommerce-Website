@@ -1,5 +1,3 @@
-// Products.jsx
-
 import ProductCard from "../components/ProductCard.jsx";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router";
@@ -20,8 +18,6 @@ function Products() {
     return () => clearTimeout(timer);
   }, [searchQuery]);
 
-  // Sirf finalized 25 products (name + price + image sath rakhe hain
-  // taake index mismatch na ho)
   const productData = [
     { name: "Samsung Galaxy S25 Ultra", price: 329999, image: "/image.png" },
     { name: "iPhone 17 Pro Max", price: 499999, image: "/image copy.png" },

@@ -1,5 +1,3 @@
-// ContactUs.jsx
-
 import { useEffect, useState } from "react";
 
 function ContactUs() {

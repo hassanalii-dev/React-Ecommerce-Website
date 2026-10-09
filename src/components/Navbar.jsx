@@ -1,5 +1,3 @@
-// Navbar.jsx
-
 import { NavLink, useNavigate } from "react-router";
 import { useEffect, useState } from "react";
 
@@ -58,7 +56,6 @@ function Navbar() {
     "iPad Pro",
   ];
 
-  // CART COUNT
   const updateCartCount = () => {
     try {
       const savedCart = JSON.parse(
@@ -130,30 +127,23 @@ function Navbar() {
   return (
     <nav className="sticky top-0 z-50 bg-orange-500 shadow-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-3 py-3 sm:px-4 sm:py-4">
-
-        {/* PREMIUM BRAND */}
-
         <NavLink
           to="/home"
           onClick={() => setMenuOpen(false)}
           className="group min-w-0 shrink-0 transition-all duration-300 hover:scale-[1.02]"
         >
           <div className="flex items-center gap-2 sm:gap-2.5">
-
             <div className="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/20 bg-orange-600 shadow-lg backdrop-blur-sm transition-all duration-300 group-hover:bg-orange-700 group-hover:shadow-xl sm:h-10 sm:w-10">
-
               <div className="absolute -right-2 -top-2 h-6 w-6 rounded-full bg-yellow-200/20 blur-md" />
 
               <img
                 src="/image copy 47.png"
                 alt="Hassan Tech Store"
               />
-
             </div>
 
             <div className="min-w-0 leading-none">
               <div className="whitespace-nowrap text-base font-black tracking-tight sm:text-xl md:text-2xl">
-
                 <span className="text-yellow-200 transition-colors duration-300 group-hover:text-yellow-100">
                   Hassan
                 </span>
@@ -161,19 +151,13 @@ function Navbar() {
                 <span className="ml-1 text-white sm:ml-1.5">
                   Tech Store
                 </span>
-
               </div>
             </div>
-
           </div>
         </NavLink>
 
-        {/* DESKTOP SEARCH */}
-
         <div className="hidden min-w-0 flex-1 px-4 md:block lg:px-8">
-
           <div className="flex overflow-hidden rounded-full bg-white shadow-sm transition-all duration-300 focus-within:shadow-lg">
-
             <input
               type="text"
               value={search}
@@ -190,12 +174,8 @@ function Navbar() {
             >
               Search
             </button>
-
           </div>
-
         </div>
-
-        {/* DESKTOP CART */}
 
         <NavLink
           to="/cart"
@@ -210,8 +190,6 @@ function Navbar() {
           )}
         </NavLink>
 
-        {/* MOBILE MENU BUTTON */}
-
         <button
           type="button"
           onClick={() => setMenuOpen(!menuOpen)}
@@ -220,7 +198,6 @@ function Navbar() {
           className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-orange-600 text-white transition-all duration-300 hover:bg-orange-700 sm:h-10 sm:w-10 md:hidden"
         >
           <div className="relative h-6 w-6">
-
             <span
               className={`absolute left-0 top-1/2 block h-0.5 w-6 -translate-y-1/2 bg-white transition-all duration-300 ${
                 menuOpen ? "rotate-45" : "-translate-y-2"
@@ -238,13 +215,9 @@ function Navbar() {
                 menuOpen ? "-rotate-45" : "translate-y-2"
               }`}
             />
-
           </div>
         </button>
-
       </div>
-
-      {/* MOBILE MENU */}
 
       <div
         className={`overflow-hidden border-t border-orange-400 bg-orange-500 transition-all duration-500 ease-out md:hidden ${
@@ -253,7 +226,6 @@ function Navbar() {
             : "max-h-0 opacity-0"
         }`}
       >
-
         <div
           className={`px-3 pb-5 pt-3 transition-all duration-500 sm:px-4 ${
             menuOpen
@@ -261,11 +233,7 @@ function Navbar() {
               : "-translate-y-3 opacity-0"
           }`}
         >
-
-          {/* MOBILE SEARCH */}
-
           <div className="mb-4 flex min-w-0 overflow-hidden rounded-full bg-white shadow-sm">
-
             <input
               type="text"
               value={search}
@@ -282,13 +250,9 @@ function Navbar() {
             >
               Search
             </button>
-
           </div>
 
-          {/* MOBILE LINKS */}
-
           <div className="flex flex-col gap-1">
-
             {[
               ["/home", "Home"],
               ["/products", "Products"],
@@ -305,8 +269,6 @@ function Navbar() {
               </NavLink>
             ))}
 
-            {/* MOBILE CART */}
-
             <NavLink
               to="/cart"
               onClick={() => setMenuOpen(false)}
@@ -320,17 +282,12 @@ function Navbar() {
                 </span>
               )}
             </NavLink>
-
           </div>
         </div>
       </div>
 
-      {/* DESKTOP NAVIGATION */}
-
       <div className="hidden border-t border-orange-400 md:block">
-
         <div className="mx-auto flex max-w-7xl gap-1 px-3 py-2 sm:gap-2 sm:px-4">
-
           <NavLink to="/home" className={linkClass}>
             Home
           </NavLink>
@@ -346,9 +303,7 @@ function Navbar() {
           <NavLink to="/contact" className={linkClass}>
             Contact
           </NavLink>
-
         </div>
-
       </div>
     </nav>
   );

@@ -1,5 +1,3 @@
-// Cart.jsx
-
 import { useEffect, useState } from "react";
 import { NavLink } from "react-router";
 
@@ -77,7 +75,6 @@ function Cart() {
     window.dispatchEvent(new Event("cartUpdated"));
   };
 
-  // CLEAR COMPLETE CART
   const clearCart = () => {
     setCart([]);
 
@@ -102,7 +99,6 @@ function Cart() {
 
   return (
     <main className="min-h-screen bg-gray-100 px-3 py-5 sm:px-4 sm:py-8 md:py-10">
-
       <div
         className={`mx-auto w-full max-w-7xl transition-all duration-700 ease-out ${
           visible
@@ -110,13 +106,8 @@ function Cart() {
             : "translate-y-6 opacity-0"
         }`}
       >
-
-        {/* HEADER */}
-
         <div className="flex flex-wrap items-center justify-between gap-3">
-
           <div className="min-w-0">
-
             <h1 className="text-xl font-bold text-gray-800 sm:text-2xl md:text-3xl">
               Shopping Cart
             </h1>
@@ -128,10 +119,7 @@ function Cart() {
                 in your cart
               </p>
             )}
-
           </div>
-
-          {/* CLEAR CART BUTTON */}
 
           {cart.length > 0 && (
             <button
@@ -142,31 +130,19 @@ function Cart() {
               Clear Cart
             </button>
           )}
-
         </div>
 
         {cart.length === 0 ? (
-
-          /* EMPTY CART */
-
           <div className="mt-5 grid grid-cols-1 gap-4 sm:mt-7 sm:gap-5 md:grid-cols-3 md:gap-6">
-
-            {/* EMPTY CART CARD */}
-
             <div className="w-full rounded-xl bg-white p-4 shadow-sm transition-all duration-500 hover:-translate-y-0.5 hover:shadow-md sm:p-6 md:col-span-2">
-
               <div className="flex flex-col items-center gap-4 border-b pb-6 text-center sm:flex-row sm:items-center sm:gap-5 sm:text-left">
-
                 <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-xl bg-orange-50 sm:h-24 sm:w-24">
-
                   <span className="text-3xl">
                     🛍️
                   </span>
-
                 </div>
 
                 <div className="min-w-0 flex-1">
-
                   <h2 className="text-base font-bold text-gray-800 sm:text-lg">
                     Your Shopping Cart
                   </h2>
@@ -174,16 +150,12 @@ function Cart() {
                   <p className="mt-2 text-xs leading-5 text-gray-500 sm:text-sm sm:leading-6">
                     Products that you add to cart will appear here.
                   </p>
-
                 </div>
-
               </div>
 
               <p className="mt-5 rounded-xl bg-gray-50 px-3 py-6 text-center text-xs text-gray-500 transition-all duration-300 hover:bg-orange-50 sm:mt-8 sm:py-8 sm:text-sm">
                 Your cart is currently empty.
               </p>
-
-              {/* CONTINUE SHOPPING - FULL WIDTH ON MOBILE */}
 
               <NavLink
                 to="/products"
@@ -191,13 +163,9 @@ function Cart() {
               >
                 Continue Shopping
               </NavLink>
-
             </div>
 
-            {/* SUMMARY */}
-
             <div className="h-fit w-full rounded-xl bg-white p-4 shadow-sm sm:p-6">
-
               <h2 className="text-lg font-bold text-gray-800 sm:text-xl">
                 Order Summary
               </h2>
@@ -218,48 +186,27 @@ function Cart() {
                 <span>Total</span>
                 <span>Rs. 0</span>
               </div>
-
             </div>
-
           </div>
-
         ) : (
-
-          /* CART PRODUCTS */
-
           <div className="mt-5 grid grid-cols-1 gap-5 sm:mt-7 sm:gap-6 md:grid-cols-3">
-
-            {/* PRODUCTS */}
-
             <div className="min-w-0 space-y-4 md:col-span-2">
-
               {cart.map((item) => (
-
                 <div
                   key={item.id}
                   className="w-full rounded-xl bg-white p-3 shadow-sm transition-all duration-300 hover:shadow-md sm:p-4 md:p-5"
                 >
-
                   <div className="flex min-w-0 gap-3 sm:gap-4 md:gap-5">
-
-                    {/* IMAGE */}
-
                     <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-gray-50 sm:h-28 sm:w-28 md:h-32 md:w-32">
-
                       <img
                         src={item.image}
                         alt={item.name}
                         className="h-full w-full object-contain p-2 transition-transform duration-300 hover:scale-105 sm:p-3"
                       />
-
                     </div>
 
-                    {/* INFO */}
-
                     <div className="min-w-0 flex-1">
-
                       <div className="flex min-w-0 items-start justify-between gap-2">
-
                         <h2 className="line-clamp-2 min-w-0 flex-1 text-xs font-bold leading-5 text-gray-800 sm:text-sm sm:leading-6 md:text-base">
                           {item.name}
                         </h2>
@@ -271,7 +218,6 @@ function Cart() {
                         >
                           Remove
                         </button>
-
                       </div>
 
                       <p className="mt-1.5 text-sm font-black text-orange-500 sm:mt-2 sm:text-base md:text-lg">
@@ -279,11 +225,7 @@ function Cart() {
                       </p>
 
                       <div className="mt-3 flex flex-wrap items-center justify-between gap-3 sm:mt-4">
-
-                        {/* QUANTITY */}
-
                         <div className="flex shrink-0 items-center">
-
                           <button
                             type="button"
                             onClick={() =>
@@ -307,10 +249,7 @@ function Cart() {
                           >
                             +
                           </button>
-
                         </div>
-
-                        {/* ITEM TOTAL */}
 
                         <p className="ml-auto text-xs font-bold text-gray-800 sm:text-sm md:text-base">
                           Rs.{" "}
@@ -318,18 +257,11 @@ function Cart() {
                             item.price * item.quantity
                           ).toLocaleString()}
                         </p>
-
                       </div>
-
                     </div>
-
                   </div>
-
                 </div>
-
               ))}
-
-              {/* CONTINUE SHOPPING - FULL WIDTH ON MOBILE */}
 
               <NavLink
                 to="/products"
@@ -337,56 +269,38 @@ function Cart() {
               >
                 Continue Shopping
               </NavLink>
-
             </div>
 
-            {/* ORDER SUMMARY */}
-
             <div className="h-fit w-full rounded-xl bg-white p-4 shadow-sm transition-all duration-500 hover:-translate-y-0.5 hover:shadow-md sm:p-5 md:p-6">
-
               <h2 className="text-lg font-bold text-gray-800 sm:text-xl">
                 Order Summary
               </h2>
 
               <div className="mt-4 flex justify-between gap-4 text-xs text-gray-500 sm:mt-6 sm:text-sm">
-
-                <span>
-                  Subtotal
-                </span>
+                <span>Subtotal</span>
 
                 <span className="text-right">
                   Rs. {subtotal.toLocaleString()}
                 </span>
-
               </div>
 
               <div className="mt-3 flex justify-between gap-4 text-xs text-gray-500 sm:text-sm">
-
-                <span>
-                  Delivery
-                </span>
+                <span>Delivery</span>
 
                 <span className="font-semibold text-green-600">
                   Free
                 </span>
-
               </div>
 
               <div className="my-5 border-t" />
 
               <div className="flex justify-between gap-4 text-sm font-bold text-gray-800 sm:text-base">
-
-                <span>
-                  Total
-                </span>
+                <span>Total</span>
 
                 <span className="text-right text-orange-500">
                   Rs. {total.toLocaleString()}
                 </span>
-
               </div>
-
-              {/* PROCEED TO CHECKOUT */}
 
               <button
                 type="button"
@@ -399,15 +313,10 @@ function Cart() {
               >
                 Proceed to Checkout
               </button>
-
             </div>
-
           </div>
-
         )}
-
       </div>
-
     </main>
   );
 }

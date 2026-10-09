@@ -62,7 +62,6 @@ function ProductDetail() {
     }
   };
 
-  // Sirf finalized 25 products — Products.jsx ke sath order/IDs match karte hain
   const productData = [
     {
       name: "Samsung Galaxy S25 Ultra",
